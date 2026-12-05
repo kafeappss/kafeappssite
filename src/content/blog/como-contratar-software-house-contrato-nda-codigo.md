@@ -69,7 +69,7 @@ Quem pode acessar as informações do projeto, para quê, por quanto tempo a obr
 
 ### 9. Proteção de dados (LGPD)
 
-Se o fornecedor vai lidar com dados pessoais dos seus clientes ou funcionários, a [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) costuma colocá-lo no papel de **operador**: ele trata os dados em nome da sua empresa, que é a **controladora**, e deve seguir as instruções dela (artigos 5º e 39). O contrato precisa dizer quais dados ele acessa, para quê, com que medidas de segurança, como avisa sobre um incidente e como os dados são devolvidos ou eliminados no fim. Inclua também o uso de ferramentas de IA: os dados do projeto podem ou não ser enviados a esses serviços?
+Se o fornecedor vai lidar com dados pessoais dos seus clientes ou funcionários, a [LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) costuma colocá-lo no papel de **operador**: ele trata os dados em nome da sua empresa, que é a **controladora**, e deve seguir as instruções dela (artigos 5º e 39). O contrato precisa dizer quais dados ele acessa, para quê, com que medidas de segurança, como avisa sobre um incidente e como os dados são devolvidos ou eliminados no fim. Inclua também o uso de ferramentas de IA: os dados do projeto podem ou não ser enviados a esses serviços? Mostramos como isso funciona em cada etapa do projeto no guia de [LGPD no desenvolvimento de software](/blog/lgpd-no-desenvolvimento-de-software).
 
 ### 10. Garantia, suporte e SLA
 

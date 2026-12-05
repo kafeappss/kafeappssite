@@ -32,7 +32,7 @@ Se o sistema não faz isso, ele vira mais um lugar para digitar, e a planilha co
 
 E a **emissão de nota fiscal**: se a empresa emite notas, o ideal é que elas saiam do próprio pedido, sem redigitar. Se você já usa um emissor que funciona bem, a integração pode vir depois.
 
-Esses quatro módulos resolvem a maior parte das dores de quem está saindo da planilha: venda sem estoque, caixa que ninguém sabe ao certo e cliente que some sem ninguém perceber.
+Esses quatro módulos resolvem a maior parte das dores de quem está saindo da planilha: venda sem estoque, caixa que ninguém sabe ao certo e cliente que some sem ninguém perceber. Se ainda não tem certeza de que chegou a hora, veja [os 5 sinais de que a planilha não aguenta mais](/blog/sinais-de-que-a-planilha-nao-aguenta-mais).
 
 ## O que dá para dispensar no começo
 
@@ -40,7 +40,7 @@ Nada disso é inútil. A questão é o momento: cada módulo a mais é mais cada
 
 - **Produção e planejamento (PCP):** só faz sentido para quem fabrica ou monta produtos. Revenda e serviços não precisam.
 - **CRM completo, com funil e automação de marketing:** enquanto a equipe comercial for pequena, um cadastro de clientes com histórico e lembretes já resolve. O CRM entra quando houver vendedores e metas para acompanhar.
-- **BI e painéis avançados:** no começo, relatórios simples e exportáveis (vendas por período, produtos mais vendidos, contas em aberto) bastam. Painéis valem quando os dados do sistema já são confiáveis.
+- **BI e painéis avançados:** no começo, relatórios simples e exportáveis (vendas por período, produtos mais vendidos, contas em aberto) bastam. Painéis valem quando os dados do sistema já são confiáveis; veja [o que medir num dashboard de indicadores](/blog/dashboard-de-indicadores-o-que-medir).
 - **Folha de pagamento e contabilidade completa:** costumam ficar melhor com o contador ou com um serviço especializado. O sistema precisa é exportar o que o contador pede.
 - **Multiempresa e multifilial:** só quando a segunda empresa ou loja existir de fato.
 - **Aplicativo próprio para clientes:** é um produto à parte. Vale quando a gestão interna já está redonda.

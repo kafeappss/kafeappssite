@@ -41,7 +41,7 @@ Para quem tem aplicativo, a manutenção adaptativa não é opcional. Dois exemp
 - **Google Play:** desde 31 de agosto de 2026, apps novos e atualizações precisam ser feitos para o [Android 16 (nível de API 36) ou superior](https://developer.android.com/google/play/requirements/target-sdk). Apps já publicados que ficam abaixo do Android 15 (API 35) deixam de aparecer para novos usuários em aparelhos com versões mais novas do Android.
 - **App Store:** desde 28 de abril de 2026, os apps enviados à Apple precisam ser [compilados com o Xcode 26](https://developer.apple.com/news/upcoming-requirements/) e o SDK do iOS 26 ou superior.
 
-Essas exigências mudam praticamente todo ano. Some a elas as contas de desenvolvedor: a Apple cobra [US$ 99 por ano](https://developer.apple.com/programs/), e a Google Play, uma [taxa única de US$ 25](https://support.google.com/googleplay/android-developer/answer/6112435?hl=pt-BR). As duas contas devem estar no nome da sua empresa.
+Essas exigências mudam praticamente todo ano. Some a elas as contas de desenvolvedor: a Apple cobra [US$ 99 por ano](https://developer.apple.com/programs/), e a Google Play, uma [taxa única de US$ 25](https://support.google.com/googleplay/android-developer/answer/6112435?hl=pt-BR). As duas contas devem estar no nome da sua empresa. Se você ainda está decidindo se precisa mesmo de um app, veja o guia [sistema web ou aplicativo](/blog/sistema-web-ou-aplicativo).
 
 ## O que o contrato de suporte precisa dizer
 

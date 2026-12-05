@@ -27,7 +27,7 @@ CRM, agenda, portal do cliente, controle de pedidos, sistema de chamados. Para q
 ## Quando o sistema sob medida passa a compensar
 
 - **O processo é o diferencial.** A forma de vender, atender, produzir ou entregar é o que faz o cliente escolher você, e o software pronto obriga a trabalhar igual ao concorrente.
-- **A equipe vive de contornos.** Planilhas paralelas, cópia de dados entre ferramentas, conferências manuais. Cada hora de contorno por semana é um custo que não aparece na fatura do software.
+- **A equipe vive de contornos.** Planilhas paralelas, cópia de dados entre ferramentas, conferências manuais. Cada hora de contorno por semana é um custo que não aparece na fatura do software. Veja [os 5 sinais de que a planilha não aguenta mais](/blog/sinais-de-que-a-planilha-nao-aguenta-mais).
 - **As ferramentas não conversam.** Três ou quatro assinaturas, cada uma com um pedaço do cliente, e nenhuma visão completa.
 - **Clientes ou parceiros de fora precisam entrar.** Portais para clientes, fornecedores ou representantes costumam ser caros ou limitados nos produtos prontos, especialmente quando a cobrança é por usuário.
 - **As regras mudam por decisão do negócio,** e o software pronto não acompanha: comissões, preços, aprovações. Um sistema próprio pode deixar essas regras configuráveis por quem cuida da operação.

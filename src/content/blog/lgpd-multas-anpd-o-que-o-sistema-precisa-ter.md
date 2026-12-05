@@ -6,7 +6,7 @@ tags: ['lgpd', 'segurança da informação', 'anpd', 'desenvolvimento de softwar
 draft: true
 ---
 
-A Autoridade Nacional de Proteção de Dados (ANPD) está revendo a forma de calcular as multas da LGPD. A consulta pública sobre o tema terminou em 30 de novembro de 2026, e a nova regra ainda vai ser publicada. Enquanto isso, uma coisa não muda: na hora de definir uma sanção, pesa muito o que a empresa consegue mostrar que fazia para proteger os dados. E boa parte disso mora no sistema.
+A Agência Nacional de Proteção de Dados (ANPD) está revendo a forma de calcular as multas da LGPD. A consulta pública sobre o tema terminou em 30 de novembro de 2026, e a nova regra ainda vai ser publicada. Enquanto isso, uma coisa não muda: na hora de definir uma sanção, pesa muito o que a empresa consegue mostrar que fazia para proteger os dados. E boa parte disso mora no sistema.
 
 **Para reduzir o risco de multa pela LGPD, o sistema da empresa precisa controlar quem acessa os dados, registrar o que acontece com eles, guardar só o necessário, atender os pedidos dos titulares e detectar incidentes a tempo de comunicá-los em três dias úteis.** A lei leva em conta essas medidas ao calcular a punição, e a revisão em andamento não muda essa lógica.
 
@@ -79,7 +79,7 @@ Nem todo sistema precisa ser refeito. Um caminho prático:
 
 ## Como a Kafé Apps trata a LGPD nos projetos
 
-Na Kafé Apps, privacidade entra desde o Discovery da nossa Metodologia 4Ds: definimos quais dados o produto realmente precisa, quem acessa cada um e como eles saem do sistema quando não forem mais necessários. Em [sistemas internos e automação](/servicos/sistemas-internos-e-automacao) e em [plataformas web](/servicos/plataformas-web-e-saas), entregamos controle de acesso, histórico de operações e rotinas de retenção como parte do produto, não como remendo.
+Na Kafé Apps, privacidade entra desde o Discovery da nossa Metodologia 4Ds: definimos quais dados o produto realmente precisa, quem acessa cada um e como eles saem do sistema quando não forem mais necessários. Em [sistemas internos e automação](/servicos/sistemas-internos-e-automacao) e em [plataformas web](/servicos/plataformas-web-e-saas), entregamos controle de acesso, histórico de operações e rotinas de retenção como parte do produto, não como remendo. Detalhamos o processo, etapa por etapa, no guia de [LGPD no desenvolvimento de software](/blog/lgpd-no-desenvolvimento-de-software).
 
 O erro de privacidade mais comum que encontramos nos sistemas que chegam até nós é o acesso igual para todo mundo: um usuário compartilhado pela equipe, que enxerga dados que não precisa ver, e nenhum registro de quem fez o quê. No sistema de recrutamento de uma consultoria de RH que reformulamos, por exemplo, qualquer pessoa da equipe abria o currículo de qualquer candidato, e os dados de processos encerrados ficavam guardados para sempre. Separamos os perfis de acesso, criamos o histórico de operações, um prazo de retenção para candidatos não contratados e uma rotina para exportar ou apagar os dados a pedido do titular. Além de reduzir o risco, a consultoria passou a responder esses pedidos em minutos, sem caçar arquivos em pastas e planilhas.
 
