@@ -5,11 +5,13 @@
  * fora do Google e não leva os dados estruturados.
  */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BlogCard from './BlogCard.astro';
 import CtaSection from './CtaSection.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+import { materialParaTags } from '../data/materiais';
 import { authorSchema, getAuthor } from '../data/authors';
 import { formatDate, readingTime } from '../scripts/format';
 import { extractFaq, hasDirectAnswer } from '../scripts/faq';
@@ -26,6 +28,7 @@ const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth === 2);
 const url = new URL(`/blog/${post.id}`, site.url).href;
 const author = getAuthor(post.data.author);
+const material = materialParaTags(post.data.tags);
 
 const related = (await getCollection('blog', ({ data, id }) => !data.draft && id !== post.id))
 	.sort((a, b) => {
@@ -222,6 +225,15 @@ const breadcrumbSchema = {
 							</aside>
 						)
 					}
+					<aside class="card post-material" aria-label="Material gratuito">
+						<Image src={material.capa} alt="" widths={[160, 240]} sizes="96px" class="post-material-cover" />
+						<div class="post-material-body">
+							<p class="eyebrow">Material gratuito · PDF</p>
+							<p class="post-material-title">{material.titulo}</p>
+							<p>{material.resumo}</p>
+							<a class="link-arrow" href={`/materiais/${material.slug}`}>Baixar grátis <Icon name="arrow" /></a>
+						</div>
+					</aside>
 					<aside class="card post-cta">
 						<p class="eyebrow">Kafé Apps</p>
 						<p class="post-cta-title">Tem uma ideia e quer saber por onde começar?</p>
@@ -402,6 +414,47 @@ const breadcrumbSchema = {
 
 	.toc {
 		display: none;
+	}
+
+	.post-material {
+		display: flex;
+		gap: 24px;
+		align-items: flex-start;
+		margin-bottom: 16px;
+		padding: clamp(20px, 3vw, 32px);
+	}
+
+	.post-material :global(.post-material-cover) {
+		width: 96px;
+		height: auto;
+		flex: none;
+		border-radius: 6px;
+		box-shadow: 0 0 0 1px rgb(var(--fg-rgb) / 0.08);
+	}
+
+	.post-material-body {
+		display: grid;
+		gap: 10px;
+		justify-items: start;
+	}
+
+	.post-material-title {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+
+	.post-material-body p:not(.eyebrow, .post-material-title) {
+		color: var(--text-muted);
+		font-size: var(--fs-small);
+	}
+
+	@media (max-width: 479px) {
+		.post-material :global(.post-material-cover) {
+			display: none;
+		}
 	}
 
 	.post-cta {

@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Icon from '../../components/Icon.astro';
+import { materiais } from '../../data/materiais';
+---
+
+<Base
+	title="Materiais gratuitos sobre tecnologia e IA"
+	description="Relatórios e guias gratuitos da Kafé Apps, em PDF, para decidir melhor sobre IA, software e as mudanças de 2027 na sua empresa."
+	image={materiais[0].og}
+>
+	<PageHero
+		eyebrow="Materiais"
+		title="Materiais gratuitos para <em>decidir melhor.</em>"
+		lead="Relatórios e guias em PDF, com dados do Brasil, fontes citadas e quadros para usar com a sua equipe. Escolha um e baixe."
+		breadcrumbs={[{ label: 'Materiais' }]}
+	/>
+
+	<section class="section materials-section" data-liquid="rest">
+		<div class="container">
+			<h2 class="visually-hidden">Todos os materiais</h2>
+			<div class="materials-grid">
+				{
+					materiais.map((material, index) => (
+						<a href={`/materiais/${material.slug}`} class="card material-card" data-reveal style={`--delay: ${index * 0.08}s`}>
+							<span class="material-cover">
+								<Image src={material.capa} alt="" widths={[320, 480, 640]} sizes="(min-width: 720px) 280px, 70vw" />
+							</span>
+							<span class="material-body">
+								<span class="label">
+									{material.tipo} · PDF, {material.paginas} páginas
+								</span>
+								<span class="h3 material-title">{material.titulo}</span>
+								<span class="material-text">{material.resumo}</span>
+								<span class="material-more">
+									Baixar grátis <Icon name="arrow-up-right" size={18} />
+								</span>
+							</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<CtaSection />
+</Base>
+
+<style>
+	.materials-section {
+		padding-top: 0;
+	}
+
+	.materials-grid {
+		display: grid;
+		gap: 16px;
+	}
+
+	.material-card {
+		display: grid;
+		gap: 28px;
+		padding: clamp(24px, 3vw, 36px);
+	}
+
+	.material-card:hover {
+		border-color: var(--line-strong);
+		transform: translateY(-4px);
+	}
+
+	.material-cover {
+		display: grid;
+		place-items: center;
+		padding: 28px;
+		border-radius: var(--radius-sm);
+		background: radial-gradient(circle at 30% 20%, rgb(var(--fg-rgb) / 0.1), rgb(var(--fg-rgb) / 0.02));
+	}
+
+	.material-cover :global(img) {
+		width: min(100%, 260px);
+		height: auto;
+		border-radius: 8px;
+		box-shadow:
+			0 24px 48px -18px rgb(0 0 0 / 0.45),
+			0 0 0 1px rgb(var(--fg-rgb) / 0.08);
+		transition: transform 0.6s var(--ease-out);
+	}
+
+	.material-card:hover .material-cover :global(img) {
+		transform: rotate(-2deg) translateY(-4px);
+	}
+
+	.material-body {
+		display: grid;
+		gap: 12px;
+		align-content: start;
+	}
+
+	.material-body .label {
+		font-size: var(--fs-xs);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--text-dim);
+	}
+
+	.material-title {
+		display: block;
+	}
+
+	.material-text {
+		color: var(--text-muted);
+		font-size: var(--fs-small);
+	}
+
+	.material-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: 6px;
+		font-size: var(--fs-small);
+		font-weight: 500;
+		color: var(--text);
+	}
+
+	@media (min-width: 720px) {
+		.materials-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+</style>

@@ -1,0 +1,311 @@
+---
+/**
+ * Download de um material gratuito.
+ *
+ * Com site.contact.formEndpoint configurado, o PDF é liberado depois de um
+ * cadastro curto (o contato vai para o mesmo endereço do formulário de contato).
+ * Sem endpoint, não há para onde mandar o contato: a página mostra o download
+ * direto, sem pedir dados que não seriam usados.
+ */
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import type { Material } from '../data/materiais';
+
+interface Props {
+	material: Material;
+}
+
+const { material } = Astro.props;
+const endpoint = site.contact.formEndpoint;
+const papeis = ['Dono ou sócio', 'Diretoria ou gestão', 'Tecnologia ou produto', 'Outra área'];
+const info = `PDF, ${material.paginas} páginas, ${material.tamanho}`;
+---
+
+{
+	endpoint ? (
+		<form class="card download-form" data-download-form data-endpoint={endpoint} action={endpoint} method="post" novalidate>
+			<div class="download-head">
+				<p class="eyebrow">Baixe grátis</p>
+				<p class="download-title">Receba o PDF agora</p>
+				<p class="download-info">{info}</p>
+			</div>
+			<input type="hidden" name="material" value={material.titulo} />
+			<input type="hidden" name="_subject" value={`Download: ${material.titulo}`} />
+			<div class="form-grid">
+				<div class="field">
+					<label for="dl-nome">Seu nome *</label>
+					<input id="dl-nome" name="nome" type="text" autocomplete="name" required />
+				</div>
+				<div class="field">
+					<label for="dl-email">E-mail de trabalho *</label>
+					<input id="dl-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+				</div>
+				<div class="field">
+					<label for="dl-empresa">Empresa</label>
+					<input id="dl-empresa" name="empresa" type="text" autocomplete="organization" />
+				</div>
+				<div class="field">
+					<label for="dl-papel">Sua área</label>
+					<div class="select">
+						<select id="dl-papel" name="papel">
+							<option value="">Selecione</option>
+							{papeis.map((papel) => <option value={papel}>{papel}</option>)}
+						</select>
+					</div>
+				</div>
+				<div class="field field-full">
+					<label for="dl-whatsapp">WhatsApp</label>
+					<input id="dl-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(47) 90000-0000" />
+				</div>
+				<div class="hp" aria-hidden="true">
+					<label for="dl-site">Não preencha este campo</label>
+					<input id="dl-site" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+				</div>
+				<label class="consent field-full">
+					<input type="checkbox" name="consentimento" required />
+					<span>
+						Concordo com a <a href="/privacidade" target="_blank">Política de Privacidade</a> e autorizo a Kafé
+						Apps a enviar este material e entrar em contato com conteúdos e propostas. *
+					</span>
+				</label>
+			</div>
+			<button class="btn" type="submit" data-submit>
+				<span data-submit-label>Quero o PDF</span>
+				<Icon name="arrow" class="arrow" />
+			</button>
+			<p class="form-status" role="status" aria-live="polite" data-status />
+			<div class="download-ready" data-ready hidden>
+				<p class="download-title">Pronto! O download já começou.</p>
+				<p class="download-info">Se não começou, é só clicar no botão abaixo.</p>
+				<a class="btn" href={material.arquivo} download={material.nomeArquivo} data-file>
+					Baixar o PDF <Icon name="arrow" class="arrow" />
+				</a>
+			</div>
+		</form>
+	) : (
+		<div class="card download-form">
+			<div class="download-head">
+				<p class="eyebrow">Baixe grátis</p>
+				<p class="download-title">O PDF é seu, sem cadastro</p>
+				<p class="download-info">{info}</p>
+			</div>
+			<a class="btn" href={material.arquivo} download={material.nomeArquivo}>
+				Baixar o PDF <Icon name="arrow" class="arrow" />
+			</a>
+			<p class="download-note">
+				Quer conversar sobre o que muda na sua empresa? <a href="/contato">Fale com a gente</a>.
+			</p>
+		</div>
+	)
+}
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-download-form]');
+
+	if (form) {
+		const status = form.querySelector<HTMLElement>('[data-status]')!;
+		const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+		const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+		const ready = form.querySelector<HTMLElement>('[data-ready]')!;
+		const file = form.querySelector<HTMLAnchorElement>('[data-file]')!;
+		const endpoint = form.dataset.endpoint!;
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			status.textContent = '';
+			if (!form.checkValidity()) {
+				form.reportValidity();
+				return;
+			}
+			const data = new FormData(form);
+			if (String(data.get('_gotcha') ?? '')) return;
+
+			submit.disabled = true;
+			submitLabel.textContent = 'Enviando…';
+			try {
+				const response = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+				if (!response.ok) throw new Error(String(response.status));
+				form.querySelectorAll<HTMLElement>('.form-grid, [data-submit], .download-head').forEach((el) => (el.hidden = true));
+				ready.hidden = false;
+				file.click();
+			} catch {
+				status.dataset.tone = 'error';
+				status.textContent = 'Não conseguimos registrar agora. Tente de novo em instantes.';
+				submit.disabled = false;
+				submitLabel.textContent = 'Quero o PDF';
+			}
+		});
+	}
+</script>
+
+<style>
+	.download-form {
+		display: grid;
+		gap: 24px;
+		justify-items: start;
+		padding: clamp(24px, 3.5vw, 40px);
+	}
+
+	.download-form > * {
+		width: 100%;
+	}
+
+	.download-form > .btn {
+		width: auto;
+	}
+
+	.download-head {
+		display: grid;
+		gap: 8px;
+	}
+
+	.download-title {
+		font-family: var(--font-display);
+		font-size: 1.6rem;
+		font-weight: 500;
+		line-height: 1.15;
+		letter-spacing: -0.03em;
+		color: var(--text);
+	}
+
+	.download-info,
+	.download-note {
+		font-size: var(--fs-small);
+		color: var(--text-muted);
+	}
+
+	.download-note a,
+	.consent a {
+		color: var(--text);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.download-ready {
+		display: grid;
+		gap: 12px;
+		justify-items: start;
+	}
+
+	.download-ready[hidden],
+	[hidden] {
+		display: none !important;
+	}
+
+	.form-grid {
+		display: grid;
+		gap: 18px;
+	}
+
+	.field {
+		display: grid;
+		gap: 8px;
+		min-width: 0;
+	}
+
+	.field label {
+		font-size: var(--fs-small);
+		font-weight: 500;
+		color: var(--text);
+	}
+
+	input:not([type='checkbox']),
+	select {
+		width: 100%;
+		min-height: 52px;
+		padding: 14px 16px;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--line-strong);
+		background: rgb(var(--bg-rgb) / 0.55);
+		color: var(--text);
+		font-size: 1rem;
+		appearance: none;
+		transition:
+			border-color 0.25s ease,
+			box-shadow 0.25s ease;
+	}
+
+	input:not([type='checkbox']):focus,
+	select:focus {
+		outline: none;
+		border-color: var(--accent);
+		box-shadow: 0 0 0 4px rgb(var(--fg-rgb) / 0.1);
+	}
+
+	::placeholder {
+		color: var(--text-dim);
+	}
+
+	.select {
+		position: relative;
+	}
+
+	.select::after {
+		content: '';
+		position: absolute;
+		right: 18px;
+		top: 50%;
+		width: 7px;
+		height: 7px;
+		border-right: 1.5px solid var(--text-muted);
+		border-bottom: 1.5px solid var(--text-muted);
+		transform: translateY(-70%) rotate(45deg);
+		pointer-events: none;
+	}
+
+	select option {
+		background: var(--surface);
+		color: var(--text);
+	}
+
+	.consent {
+		display: flex;
+		gap: 12px;
+		align-items: flex-start;
+		font-size: var(--fs-small);
+		color: var(--text-muted);
+		cursor: pointer;
+	}
+
+	.consent input {
+		width: 20px;
+		height: 20px;
+		margin-top: 2px;
+		flex: none;
+		accent-color: var(--accent);
+	}
+
+	.hp {
+		position: absolute;
+		left: -9999px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	.btn:disabled {
+		opacity: 0.7;
+		cursor: progress;
+	}
+
+	.form-status:empty {
+		display: none;
+	}
+
+	.form-status {
+		padding: 14px 16px;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--line-strong);
+		font-size: var(--fs-small);
+	}
+
+	@media (min-width: 640px) {
+		.form-grid {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.field-full {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

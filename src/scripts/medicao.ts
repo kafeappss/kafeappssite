@@ -2,7 +2,8 @@
  * Medição de audiência (Vercel Web Analytics).
  *
  * As visitas às páginas são contadas pelo componente <Analytics /> do layout.
- * Aqui registramos só os cliques nos canais de contato, sem nenhum dado pessoal:
+ * Aqui registramos só os cliques nos canais de contato e os downloads dos
+ * materiais, sem nenhum dado pessoal:
  * o nome do evento e a página em que o clique aconteceu.
  */
 import { track } from '@vercel/analytics';
@@ -16,6 +17,8 @@ document.addEventListener('click', (event) => {
 		track('Clique no WhatsApp', { pagina });
 	} else if (href.startsWith('mailto:')) {
 		track('Clique no e-mail', { pagina });
+	} else if (/\/materiais\/[^/?#]+\.pdf$/i.test(href)) {
+		track('Baixou material', { material: href.split('/').pop()!.replace(/\.pdf$/i, ''), pagina });
 	} else if (/^(https?:\/\/(www\.)?kafeapps\.com\.br)?\/orcamento\/?(\?.*)?$/.test(href) && pagina.replace(/\/$/, '') !== '/orcamento') {
 		track('Abriu o pré-orçamento', { pagina });
 	}

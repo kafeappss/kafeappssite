@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { services } from '../data/services';
 import { sectors } from '../data/sectors';
+import { materiais } from '../data/materiais';
 import { site } from '../data/site';
 
 export const GET: APIRoute = async () => {
@@ -23,6 +24,8 @@ export const GET: APIRoute = async () => {
 		...sectors.map(
 			(sector) => `- [${sector.seo.title}](${site.url}/setores/${sector.slug}): ${sector.seo.description}`,
 		),
+		`- [Materiais gratuitos](${site.url}/materiais): relatórios e guias em PDF.`,
+		...materiais.map((material) => `- [${material.titulo}](${site.url}/materiais/${material.slug}): ${material.resumo}`),
 	];
 	const articles = posts.map(
 		(post) =>

@@ -13,3 +13,7 @@ dist/
 # sistema
 .DS_Store
 *.log
+
+# HTML intermediário dos PDFs de materiais
+scripts/materiais/*/*.html
+__pycache__/

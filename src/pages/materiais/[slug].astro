@@ -1,0 +1,368 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import DownloadForm from '../../components/DownloadForm.astro';
+import Icon from '../../components/Icon.astro';
+import { materiais, type Material } from '../../data/materiais';
+import { site } from '../../data/site';
+
+export const getStaticPaths = (() =>
+	materiais.map((material) => ({ params: { slug: material.slug }, props: { material } }))) satisfies GetStaticPaths;
+
+interface Props {
+	material: Material;
+}
+
+const { material } = Astro.props;
+const outros = materiais.filter((item) => item.slug !== material.slug);
+
+// Só os artigos já publicados entram; os demais aparecem sozinhos quando forem ao ar.
+const published = await getCollection('blog', ({ data }) => !data.draft);
+const posts = material.posts
+	.map((slug) => published.find((post) => post.id === slug))
+	.filter((post): post is (typeof published)[number] => Boolean(post))
+	.slice(0, 3);
+
+const url = new URL(`/materiais/${material.slug}`, site.url).href;
+const schema = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'DigitalDocument',
+		name: material.titulo,
+		description: material.seo.description,
+		url,
+		encodingFormat: 'application/pdf',
+		inLanguage: 'pt-BR',
+		datePublished: material.publicado,
+		numberOfPages: material.paginas,
+		isAccessibleForFree: true,
+		image: new URL(material.og, site.url).href,
+		author: { '@id': `${site.url}/#organizacao` },
+		publisher: { '@id': `${site.url}/#organizacao` },
+	},
+];
+---
+
+<Base title={material.seo.title} description={material.seo.description} image={material.og} schema={schema}>
+	<PageHero
+		eyebrow={`${material.tipo} gratuito`}
+		title={material.hero.title}
+		lead={material.hero.lead}
+		breadcrumbs={[{ label: 'Materiais', href: '/materiais' }, { label: material.tipo === 'Relatório' ? 'Relatório 2027' : 'Guia de IA' }]}
+	/>
+
+	<section class="section download-section" data-liquid="rest">
+		<div class="container download-grid">
+			<figure class="cover" data-reveal>
+				<Image src={material.capa} alt={`Capa do ${material.titulo}`} widths={[320, 480, 640]} sizes="(min-width: 960px) 420px, 80vw" loading="eager" />
+				<figcaption class="cover-facts">
+					<span>PDF</span>
+					<span>{material.paginas} páginas</span>
+					<span>Atualizado em {material.atualizado}</span>
+				</figcaption>
+			</figure>
+			<div data-reveal style="--delay: 0.1s">
+				<DownloadForm material={material} />
+			</div>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest">
+		<div class="container">
+			<SectionHead eyebrow="O que você vai encontrar" title="Feito para ler rápido <em>e usar no dia seguinte.</em>" />
+			<div class="highlights">
+				{
+					material.destaques.map((item, index) => (
+						<div class="card highlight" data-reveal style={`--delay: ${(index % 2) * 0.08}s`}>
+							<span class="highlight-num label">{String(index + 1).padStart(2, '0')}</span>
+							<h3 class="h3">{item.titulo}</h3>
+							<p>{item.texto}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest">
+		<div class="container summary-grid">
+			<div class="card for-who" data-reveal>
+				<h2 class="h3">Para quem é</h2>
+				<ul role="list">
+					{
+						material.paraQuem.map((item) => (
+							<li>
+								<Icon name="check" size={18} />
+								<span>{item}</span>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+			<div class="toc" data-reveal style="--delay: 0.1s">
+				<h2 class="h3">Sumário</h2>
+				<ol role="list">
+					{material.sumario.map((item) => <li>{item}</li>)}
+				</ol>
+				<a class="link-arrow" href={material.arquivo} download={material.nomeArquivo}>
+					Baixar o PDF <Icon name="arrow" />
+				</a>
+			</div>
+		</div>
+	</section>
+
+	{
+		posts.length > 0 && (
+			<section class="section" data-liquid="rest">
+				<div class="container">
+					<SectionHead eyebrow="Leia no blog" title="Os temas do material, <em>em detalhe.</em>" />
+					<div class="posts-grid">
+						{posts.map((post, index) => (
+							<BlogCard post={post} index={index} />
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="section" data-liquid="rest">
+		<div class="container">
+			<p class="eyebrow" data-reveal>Outros materiais</p>
+			<div class="others">
+				{
+					outros.map((item) => (
+						<a class="card other" href={`/materiais/${item.slug}`} data-reveal>
+							<Image src={item.capa} alt="" widths={[160, 240]} sizes="120px" class="other-cover" />
+							<span class="other-body">
+								<span class="label">{item.tipo} gratuito</span>
+								<span class="other-title">{item.titulo}</span>
+								<span class="other-more">
+									Ver o material <Icon name="arrow-up-right" size={18} />
+								</span>
+							</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<CtaSection />
+</Base>
+
+<style>
+	.download-section {
+		padding-top: 0;
+	}
+
+	.download-grid {
+		display: grid;
+		gap: clamp(32px, 5vw, 64px);
+		align-items: start;
+	}
+
+	.cover {
+		display: grid;
+		gap: 18px;
+		justify-items: center;
+	}
+
+	.cover :global(img) {
+		width: min(100%, 420px);
+		height: auto;
+		border-radius: 10px;
+		box-shadow:
+			0 30px 60px -20px rgb(0 0 0 / 0.45),
+			0 0 0 1px rgb(var(--fg-rgb) / 0.08);
+		transform: rotate(-1.5deg);
+	}
+
+	.cover-facts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 8px;
+	}
+
+	.cover-facts span {
+		padding: 6px 12px;
+		border-radius: 999px;
+		border: 1px solid var(--line-strong);
+		font-size: var(--fs-xs);
+		color: var(--text-muted);
+	}
+
+	.highlights {
+		display: grid;
+		gap: 16px;
+		margin-top: 40px;
+	}
+
+	.highlight {
+		display: grid;
+		gap: 12px;
+		align-content: start;
+		padding: clamp(24px, 3vw, 36px);
+	}
+
+	.highlight-num {
+		font-size: var(--fs-xs);
+		color: var(--text-dim);
+	}
+
+	.highlight p {
+		color: var(--text-muted);
+		font-size: var(--fs-small);
+	}
+
+	.summary-grid {
+		display: grid;
+		gap: 24px;
+		align-items: start;
+	}
+
+	.for-who {
+		display: grid;
+		gap: 18px;
+		padding: clamp(24px, 3vw, 36px);
+	}
+
+	.for-who ul {
+		display: grid;
+		gap: 12px;
+	}
+
+	.for-who li {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		color: var(--text-muted);
+	}
+
+	.for-who li :global(svg) {
+		flex: none;
+		margin-top: 3px;
+		color: var(--text);
+	}
+
+	.toc {
+		display: grid;
+		gap: 18px;
+		justify-items: start;
+	}
+
+	.toc ol {
+		display: grid;
+		gap: 0;
+		width: 100%;
+		counter-reset: toc;
+	}
+
+	.toc li {
+		counter-increment: toc;
+		display: flex;
+		gap: 16px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--line);
+		color: var(--text);
+	}
+
+	.toc li::before {
+		content: counter(toc, decimal-leading-zero);
+		flex: none;
+		width: 28px;
+		font-size: var(--fs-xs);
+		color: var(--text-dim);
+		padding-top: 3px;
+	}
+
+	.posts-grid {
+		display: grid;
+		gap: 16px;
+		margin-top: 40px;
+	}
+
+	.others {
+		display: grid;
+		gap: 16px;
+		margin-top: 24px;
+	}
+
+	.other {
+		display: flex;
+		gap: 24px;
+		align-items: center;
+		padding: 20px;
+	}
+
+	.other:hover {
+		border-color: var(--line-strong);
+		transform: translateY(-4px);
+	}
+
+	.other :global(.other-cover) {
+		width: 96px;
+		height: auto;
+		flex: none;
+		border-radius: 6px;
+		box-shadow: 0 0 0 1px rgb(var(--fg-rgb) / 0.08);
+	}
+
+	.other-body {
+		display: grid;
+		gap: 8px;
+	}
+
+	.other-body .label {
+		font-size: var(--fs-xs);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--text-dim);
+	}
+
+	.other-title {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		color: var(--text);
+	}
+
+	.other-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: var(--fs-small);
+		font-weight: 500;
+		color: var(--text-muted);
+	}
+
+	@media (min-width: 720px) {
+		.highlights,
+		.posts-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.posts-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+
+	@media (min-width: 960px) {
+		.download-grid {
+			grid-template-columns: 0.9fr 1.1fr;
+		}
+
+		.summary-grid {
+			grid-template-columns: 0.8fr 1.2fr;
+			gap: 48px;
+		}
+	}
+</style>
