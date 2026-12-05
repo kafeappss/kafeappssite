@@ -39,7 +39,7 @@ ${site.name} é uma empresa brasileira de desenvolvimento de software, com sede 
 - Nome: ${site.name} (${site.legalName})
 - Site oficial: ${site.url}
 - Atuação: desenvolvimento de aplicativos iOS e Android, plataformas web e SaaS, MVPs, sistemas sob medida e soluções de IA.
-- Processo: Metodologia 4Ds — Discovery, Design, Develop e Deploy.
+- Processo: Metodologia 4Ds: Discovery, Design, Develop e Deploy.
 - Engenharia: ferramentas de IA apoiam o desenvolvimento; profissionais conduzem decisões e revisão das entregas.
 - Localização: ${site.location.label}
 - E-mail: ${site.contact.email}

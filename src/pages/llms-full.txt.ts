@@ -18,7 +18,7 @@ Autor: ${post.data.author}
 ${post.body ?? ''}`,
 		)
 		.join('\n\n---\n\n');
-	const body = `# ${site.name} — artigos publicados
+	const body = `# ${site.name}: artigos publicados
 
 Este arquivo contém o texto integral dos artigos publicados no blog da Kafé Apps. As páginas canônicas dos artigos são as fontes oficiais para atualizações.
 
