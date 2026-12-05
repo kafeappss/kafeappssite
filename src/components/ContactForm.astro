@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { site } from '../data/site';
+import { site, formulario } from '../data/site';
 import { services } from '../data/services';
 
 const projectTypes = [...services.map((service) => service.title), 'OnGoing™ (squad dedicado)', 'InfoScale™ (para infoprodutores)', 'Outro'];
@@ -11,13 +11,22 @@ const timings = ['O quanto antes', 'Nos próximos 30 dias', 'Em 2 ou 3 meses', '
 <form
 	class="card contact-form"
 	data-contact-form
-	data-endpoint={site.contact.formEndpoint}
+	data-endpoint={formulario.endpoint}
 	data-whatsapp={site.contact.whatsapp}
 	data-email={site.contact.email}
-	action={site.contact.formEndpoint || undefined}
+	action={formulario.endpoint || undefined}
 	method="post"
 	novalidate
 >
+	{
+		formulario.chave && (
+			<>
+				<input type="hidden" name="access_key" value={formulario.chave} />
+				<input type="hidden" name="subject" value="Novo contato pelo site" />
+				<input type="hidden" name="from_name" value="Site Kafé Apps" />
+			</>
+		)
+	}
 	<div class="form-grid">
 		<div class="field">
 			<label for="nome">Seu nome *</label>
@@ -152,6 +161,8 @@ const timings = ['O quanto antes', 'Nos próximos 30 dias', 'Em 2 ou 3 meses', '
 
 			const data = new FormData(form);
 			if (String(data.get('_gotcha') ?? '')) return;
+			// O Web3Forms tem o próprio filtro; o campo-isca só serve aqui no navegador.
+			if (data.has('access_key')) data.delete('_gotcha');
 
 			const message = buildMessage(data);
 

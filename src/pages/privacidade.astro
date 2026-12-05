@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import { site } from '../data/site';
 
 // TODO: revisar este texto com o jurídico antes de publicar.
-const updatedAt = '6 de outubro de 2026';
+const updatedAt = '5 de dezembro de 2026';
 const controller = [site.name, site.legalName, site.cnpj && `CNPJ ${site.cnpj}`].filter(Boolean).join(' · ');
 ---
 
@@ -40,7 +40,8 @@ const controller = [site.name, site.legalName, site.cnpj && `CNPJ ${site.cnpj}`]
 				<ul>
 					<li>
 						<strong>Dados que você nos envia:</strong> nome, e-mail, telefone/WhatsApp, empresa e as
-						informações sobre o projeto que você escrever no formulário de contato ou nas nossas conversas.
+						informações sobre o projeto que você escrever no formulário de contato, no cadastro para baixar os
+						nossos materiais gratuitos ou nas nossas conversas.
 					</li>
 					<li>
 						<strong>Dados técnicos de navegação:</strong> registros básicos gerados automaticamente pelo
@@ -56,7 +57,7 @@ const controller = [site.name, site.legalName, site.cnpj && `CNPJ ${site.cnpj}`]
 				<p>
 					<strong>Medição de audiência:</strong> usamos o Vercel Web Analytics para saber, de forma agregada, quais
 					páginas são mais visitadas, de onde vêm as visitas (site de origem, país, tipo de dispositivo, sistema e
-					navegador) e quantas vezes os botões de contato, como WhatsApp, e-mail e pré-orçamento, são usados. A
+					navegador) e quantas vezes os botões de contato, como WhatsApp, e-mail e pré-orçamento, e os materiais gratuitos são usados. A
 					ferramenta não usa cookies e não identifica você individualmente. Este site não utiliza cookies de
 					publicidade.
 				</p>
@@ -64,6 +65,10 @@ const controller = [site.name, site.legalName, site.cnpj && `CNPJ ${site.cnpj}`]
 				<h2>3. Para que usamos os dados</h2>
 				<ul>
 					<li>Responder ao seu contato e entender a sua necessidade;</li>
+					<li>
+						Enviar os materiais gratuitos que você pedir e, com a sua autorização, conteúdos e propostas da Kafé
+						Apps (você pode pedir para parar a qualquer momento);
+					</li>
 					<li>Preparar e enviar propostas comerciais solicitadas por você;</li>
 					<li>Manter o histórico do relacionamento e cumprir obrigações legais;</li>
 					<li>Garantir a segurança e o bom funcionamento do site.</li>

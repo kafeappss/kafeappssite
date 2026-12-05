@@ -2,13 +2,14 @@
 /**
  * Download de um material gratuito.
  *
- * Com site.contact.formEndpoint configurado, o PDF é liberado depois de um
- * cadastro curto (o contato vai para o mesmo endereço do formulário de contato).
- * Sem endpoint, não há para onde mandar o contato: a página mostra o download
- * direto, sem pedir dados que não seriam usados.
+ * Com um destino de formulário configurado (site.contact.formAccessKey ou
+ * formEndpoint), o PDF é liberado depois de um cadastro curto: nome, e-mail e
+ * WhatsApp. O contato vai para o mesmo lugar do formulário de contato.
+ * Sem destino, não há para onde mandar os dados: a página mostra o download
+ * direto, sem pedir nada que não seria usado.
  */
 import Icon from './Icon.astro';
-import { site } from '../data/site';
+import { formulario } from '../data/site';
 import type { Material } from '../data/materiais';
 
 interface Props {
@@ -16,56 +17,72 @@ interface Props {
 }
 
 const { material } = Astro.props;
-const endpoint = site.contact.formEndpoint;
-const papeis = ['Dono ou sócio', 'Diretoria ou gestão', 'Tecnologia ou produto', 'Outra área'];
+const { endpoint, chave } = formulario;
 const info = `PDF, ${material.paginas} páginas, ${material.tamanho}`;
 ---
 
 {
 	endpoint ? (
-		<form class="card download-form" data-download-form data-endpoint={endpoint} action={endpoint} method="post" novalidate>
+		<form
+			id="baixar"
+			class="card download-form"
+			data-download-form
+			data-endpoint={endpoint}
+			data-material={material.slug}
+			action={endpoint}
+			method="post"
+			novalidate
+		>
 			<div class="download-head">
 				<p class="eyebrow">Baixe grátis</p>
 				<p class="download-title">Receba o PDF agora</p>
-				<p class="download-info">{info}</p>
+				<p class="download-info">{info}. Preencha e o download começa na hora.</p>
 			</div>
 			<input type="hidden" name="material" value={material.titulo} />
-			<input type="hidden" name="_subject" value={`Download: ${material.titulo}`} />
+			{chave ? (
+				<>
+					<input type="hidden" name="access_key" value={chave} />
+					<input type="hidden" name="subject" value={`Download: ${material.titulo}`} />
+					<input type="hidden" name="from_name" value="Site Kafé Apps" />
+				</>
+			) : (
+				<input type="hidden" name="_subject" value={`Download: ${material.titulo}`} />
+			)}
 			<div class="form-grid">
 				<div class="field">
 					<label for="dl-nome">Seu nome *</label>
 					<input id="dl-nome" name="nome" type="text" autocomplete="name" required />
 				</div>
 				<div class="field">
-					<label for="dl-email">E-mail de trabalho *</label>
+					<label for="dl-email">E-mail *</label>
 					<input id="dl-email" name="email" type="email" autocomplete="email" inputmode="email" required />
+				</div>
+				<div class="field">
+					<label for="dl-whatsapp">WhatsApp com DDD *</label>
+					<input
+						id="dl-whatsapp"
+						name="whatsapp"
+						type="tel"
+						autocomplete="tel"
+						inputmode="tel"
+						placeholder="(47) 90000-0000"
+						required
+						data-phone
+					/>
 				</div>
 				<div class="field">
 					<label for="dl-empresa">Empresa</label>
 					<input id="dl-empresa" name="empresa" type="text" autocomplete="organization" />
-				</div>
-				<div class="field">
-					<label for="dl-papel">Sua área</label>
-					<div class="select">
-						<select id="dl-papel" name="papel">
-							<option value="">Selecione</option>
-							{papeis.map((papel) => <option value={papel}>{papel}</option>)}
-						</select>
-					</div>
-				</div>
-				<div class="field field-full">
-					<label for="dl-whatsapp">WhatsApp</label>
-					<input id="dl-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(47) 90000-0000" />
 				</div>
 				<div class="hp" aria-hidden="true">
 					<label for="dl-site">Não preencha este campo</label>
 					<input id="dl-site" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
 				</div>
 				<label class="consent field-full">
-					<input type="checkbox" name="consentimento" required />
+					<input type="checkbox" name="consentimento" value="sim" required />
 					<span>
 						Concordo com a <a href="/privacidade" target="_blank">Política de Privacidade</a> e autorizo a Kafé
-						Apps a enviar este material e entrar em contato com conteúdos e propostas. *
+						Apps a enviar este material e entrar em contato com conteúdos e propostas.&nbsp;*
 					</span>
 				</label>
 			</div>
@@ -73,6 +90,7 @@ const info = `PDF, ${material.paginas} páginas, ${material.tamanho}`;
 				<span data-submit-label>Quero o PDF</span>
 				<Icon name="arrow" class="arrow" />
 			</button>
+			<p class="download-note">Sem spam. Seus dados ficam só com a Kafé Apps.</p>
 			<p class="form-status" role="status" aria-live="polite" data-status />
 			<div class="download-ready" data-ready hidden>
 				<p class="download-title">Pronto! O download já começou.</p>
@@ -83,7 +101,7 @@ const info = `PDF, ${material.paginas} páginas, ${material.tamanho}`;
 			</div>
 		</form>
 	) : (
-		<div class="card download-form">
+		<div id="baixar" class="card download-form">
 			<div class="download-head">
 				<p class="eyebrow">Baixe grátis</p>
 				<p class="download-title">O PDF é seu, sem cadastro</p>
@@ -100,6 +118,8 @@ const info = `PDF, ${material.paginas} páginas, ${material.tamanho}`;
 }
 
 <script>
+	import { track } from '@vercel/analytics';
+
 	const form = document.querySelector<HTMLFormElement>('[data-download-form]');
 
 	if (form) {
@@ -108,24 +128,36 @@ const info = `PDF, ${material.paginas} páginas, ${material.tamanho}`;
 		const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
 		const ready = form.querySelector<HTMLElement>('[data-ready]')!;
 		const file = form.querySelector<HTMLAnchorElement>('[data-file]')!;
+		const phone = form.querySelector<HTMLInputElement>('[data-phone]')!;
 		const endpoint = form.dataset.endpoint!;
+
+		// Celular ou fixo com DDD: 10 ou 11 dígitos (12 ou 13 com o 55 do Brasil).
+		const checkPhone = () => {
+			const digits = phone.value.replace(/\D/g, '');
+			const ok = digits.length >= 10 && digits.length <= 13;
+			phone.setCustomValidity(ok || !phone.value ? '' : 'Informe o WhatsApp com DDD, por exemplo (47) 99999-9999.');
+		};
+		phone.addEventListener('input', checkPhone);
 
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
 			status.textContent = '';
+			checkPhone();
 			if (!form.checkValidity()) {
 				form.reportValidity();
 				return;
 			}
 			const data = new FormData(form);
 			if (String(data.get('_gotcha') ?? '')) return;
+			data.delete('_gotcha');
 
 			submit.disabled = true;
 			submitLabel.textContent = 'Enviando…';
 			try {
 				const response = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
 				if (!response.ok) throw new Error(String(response.status));
-				form.querySelectorAll<HTMLElement>('.form-grid, [data-submit], .download-head').forEach((el) => (el.hidden = true));
+				track('Cadastro para material', { material: form.dataset.material ?? '' });
+				form.querySelectorAll<HTMLElement>('.download-head, .form-grid, [data-submit], .download-note').forEach((el) => (el.hidden = true));
 				ready.hidden = false;
 				file.click();
 			} catch {
