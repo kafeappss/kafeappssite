@@ -11,6 +11,7 @@ import CtaSection from './CtaSection.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
 import { formatDate, readingTime } from '../scripts/format';
+import { extractFaq, hasDirectAnswer } from '../scripts/faq';
 
 interface Props {
 	post: CollectionEntry<'blog'>;
@@ -32,6 +33,8 @@ const related = (await getCollection('blog', ({ data, id }) => !data.draft && id
 
 const words = post.body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
 const { title, description } = post.data;
+const faq = extractFaq(post.body);
+const directAnswer = hasDirectAnswer(post.body);
 
 // Na prévia, números que ajudam a revisar o SEO antes de publicar.
 const checks = [
@@ -43,6 +46,18 @@ const checks = [
 		hint: 'ideal entre 110 e 160',
 	},
 	{ label: 'Texto', value: `${words.toLocaleString('pt-BR')} palavras`, ok: words >= 700, hint: 'ideal a partir de 700' },
+	{
+		label: 'Perguntas frequentes',
+		value: `${faq.length}`,
+		ok: faq.length >= 3,
+		hint: 'ideal 3 ou mais, em "## Perguntas frequentes"',
+	},
+	{
+		label: 'Resposta direta',
+		value: directAnswer ? 'sim' : 'não',
+		ok: directAnswer,
+		hint: 'uma frase em negrito antes do primeiro subtítulo',
+	},
 ];
 
 const articleSchema = {
@@ -63,6 +78,20 @@ const articleSchema = {
 	publisher: { '@id': `${site.url}/#organizacao` },
 };
 
+// Perguntas frequentes do artigo, marcadas para o Google e as IAs.
+const faqSchema =
+	faq.length > 0
+		? {
+				'@context': 'https://schema.org',
+				'@type': 'FAQPage',
+				mainEntity: faq.map((item) => ({
+					'@type': 'Question',
+					name: item.question,
+					acceptedAnswer: { '@type': 'Answer', text: item.answer },
+				})),
+			}
+		: null;
+
 const breadcrumbSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'BreadcrumbList',
@@ -79,7 +108,7 @@ const breadcrumbSchema = {
 	description={post.data.description}
 	type="article"
 	noindex={preview}
-	schema={preview ? [] : [articleSchema, breadcrumbSchema]}
+	schema={preview ? [] : [articleSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])]}
 >
 	<article>
 		<header class="post-hero" data-liquid="page" data-ascii-strong>
