@@ -57,7 +57,7 @@ O valor do desenvolvimento é só uma parte da conta. Um ERP sob medida também 
 - **Evolução:** novos módulos, ajustes de processo e mudanças da legislação.
 - **Segurança:** atualizações de bibliotecas, revisões de acesso e testes de restauração do backup.
 
-Um orçamento honesto mostra esses custos desde o início, e não só o valor para construir.
+Um orçamento honesto mostra esses custos desde o início, e não só o valor para construir. Veja [o que um contrato de manutenção precisa cobrir](/blog/manutencao-de-software-suporte-pos-lancamento).
 
 ## ERP pronto ou sob medida: como comparar
 

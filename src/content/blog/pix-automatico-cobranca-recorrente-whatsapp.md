@@ -68,7 +68,7 @@ Dois cuidados: o cliente precisa ter autorizado receber mensagens da empresa pel
 
 ## O que o sistema da empresa precisa ter
 
-1. **Integração com o banco ou a instituição de pagamento,** pela API Pix ou pelo arquivo padronizado do Banco Central. A instituição que oferece o recebimento precisa disponibilizar ao menos uma das duas formas.
+1. **[Integração](/blog/integracao-de-sistemas-api-erp-crm) com o banco ou a instituição de pagamento,** pela API Pix ou pelo arquivo padronizado do Banco Central. A instituição que oferece o recebimento precisa disponibilizar ao menos uma das duas formas.
 2. **Cadastro de recorrências** ligado aos contratos, matrículas ou assinaturas, com valor, periodicidade e regra de novas tentativas.
 3. **Envio das cobranças no prazo,** de forma automática, dentro da janela de 2 a 10 dias, com conferência de que todas foram aceitas.
 4. **Controle de status** de cada autorização e de cada cobrança (pendente, ativa, agendada, paga, falhou, cancelada), atualizado por notificações automáticas (webhooks) do banco.

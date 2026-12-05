@@ -59,7 +59,7 @@ Três conclusões práticas saem desses números:
 
 Dezembro é o segundo grande pico do varejo, e a revisão da Black Friday ainda está fresca. Use as próximas semanas para corrigir o que apareceu em novembro, sem grandes mudanças de última hora.
 
-Para 2027, anote: a Black Friday cai em **26 de novembro de 2027**, e a Cyber Monday em 29 de novembro. Mudanças estruturais, como filas entre loja e ERP ou a troca de uma integração frágil, levam semanas para ser feitas e testadas. O melhor momento para começar é no primeiro semestre, longe do pico.
+Para 2027, anote: a Black Friday cai em **26 de novembro de 2027**, e a Cyber Monday em 29 de novembro. Mudanças estruturais, como filas entre loja e ERP ou a troca de uma [integração](/blog/integracao-de-sistemas-api-erp-crm) frágil, levam semanas para ser feitas e testadas. O melhor momento para começar é no primeiro semestre, longe do pico.
 
 ## Como a Kafé Apps prepara sistemas para picos
 

@@ -64,7 +64,7 @@ Preencha com os números da sua realidade: o preço do plano que você realmente
 - Repositório do código, servidores, domínio e banco de dados em nome da sua empresa, desde o início.
 - Cessão dos direitos sobre o código prevista por escrito no contrato.
 - Documentação de como instalar, publicar e restaurar o sistema.
-- Um acordo claro de manutenção: o que é correção, o que é evolução e em quanto tempo cada uma é atendida.
+- Um acordo claro de [manutenção](/blog/manutencao-de-software-suporte-pos-lancamento): o que é correção, o que é evolução e em quanto tempo cada uma é atendida.
 
 ## O caminho híbrido: pronto no padrão, sob medida no que é seu
 
@@ -72,7 +72,7 @@ Na prática, a decisão raramente é tudo ou nada. Um desenho que funciona para 
 
 - **Software pronto** para o que é padrão e regulado: financeiro, fiscal, folha.
 - **Sistema sob medida** para o que é diferencial: o portal do cliente, o app da equipe de campo, o fluxo de atendimento, as regras comerciais.
-- **Integração por API** entre os dois, com cada dado tendo um único dono (o cliente nasce em um lugar só), filas com nova tentativa para quando uma das pontas estiver fora do ar e respeito aos limites da API de cada fornecedor.
+- **[Integração por API](/blog/integracao-de-sistemas-api-erp-crm)** entre os dois, com cada dado tendo um único dono (o cliente nasce em um lugar só), filas com nova tentativa para quando uma das pontas estiver fora do ar e respeito aos limites da API de cada fornecedor.
 
 Assim, a empresa paga pelo que é commodity, investe no que a diferencia e elimina a digitação dupla, que costuma ser o maior desperdício.
 

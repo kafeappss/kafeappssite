@@ -73,6 +73,8 @@ Se o fornecedor vai lidar com dados pessoais dos seus clientes ou funcionários,
 
 ### 10. Garantia, suporte e SLA
 
+Detalhamos esse ponto no guia de [manutenção e suporte depois do lançamento](/blog/manutencao-de-software-suporte-pos-lancamento).
+
 Por quanto tempo o fornecedor corrige defeitos sem custo adicional, como é o canal de suporte, quais os tempos de resposta por gravidade e o que é correção e o que é evolução (que é orçada à parte). Pergunte, por exemplo: se o sistema cair às 23h de um domingo, quem atende?
 
 ### 11. Saída e transição

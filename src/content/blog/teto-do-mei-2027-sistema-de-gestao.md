@@ -47,6 +47,8 @@ Com o teto mais alto, o mesmo MEI pode faturar cerca de 36% a mais por ano. Isso
 
 ## O que o sistema de um MEI que cresce precisa controlar
 
+Além do básico de qualquer [sistema de gestão para pequena empresa](/blog/sistema-de-gestao-para-pequena-empresa), o MEI que cresce precisa de controles próprios:
+
 1. **Faturamento contra o teto.** Um acumulado do ano sempre à vista, comparado ao limite, com alerta quando chegar perto (por exemplo, em 80%). É o controle mais importante para não ser desenquadrado com retroativo.
 2. **Emissão de notas.** O MEI prestador de serviço emite a NFS-e no Emissor Nacional. Quem vende produtos pode precisar de NF-e, principalmente para clientes com CNPJ. O ideal é a nota sair junto com a venda, sem redigitar.
 3. **Caixa separado do bolso.** Entradas e saídas da empresa num lugar só, separadas das contas pessoais. Sem isso, não dá para saber se o negócio dá lucro.

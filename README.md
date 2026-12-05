@@ -142,6 +142,8 @@ A configuração do painel (campos, rótulos e dicas de cada campo) fica em `.pa
 
 **Trechos a preencher.** Quando um rascunho tem algo que só a equipe pode escrever (casos reais, números, opinião em primeira pessoa), o trecho vem marcado com `[PREENCHER: ...]`, com as perguntas que o trecho precisa responder. Troque a marcação pelo texto (ou apague o bloco, se não houver caso real). A prévia mostra quantas faltam, e o site **não publica** um artigo que ainda tenha uma marcação: o build para com um aviso dizendo qual artigo é.
 
+**Links entre artigos.** Um artigo pode ter link para outro que ainda é rascunho. No site, esse link aparece como texto comum e vira link sozinho quando o outro artigo for publicado (a regra está em `astro.config.mjs`). Assim, os artigos da fila já nascem ligados entre si.
+
 **Autor.** O padrão é **Equipe Kafé Apps**. Nos artigos mais pessoais, escolha **Gileade Bazilio**: o nome aparece com o @ e o link do perfil, e o Google recebe a autoria como pessoa. Os autores (nome, @, link, cargo e bio) ficam em `src/data/authors.ts`; com a bio preenchida, o artigo ganha o quadro "Sobre o autor" no fim.
 
 **Publicação automática (fila).** Depois de revisar a prévia, marque **Aprovado para publicar** e salve. O artigo entra na fila e um robô do GitHub publica **um artigo por horário, às 8h, 13h e 19h** (horário de Brasília), sozinho: ele desmarca Rascunho, troca a data de publicação para o dia, confere se o site continua compilando e salva. A Vercel coloca no ar em 1 ou 2 minutos.

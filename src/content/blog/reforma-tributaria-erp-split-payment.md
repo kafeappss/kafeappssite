@@ -81,7 +81,7 @@ Com o split payment, a conciliação passa a separar valor bruto, tributo retido
 
 - **ERP de mercado:** a adaptação vem nas atualizações do fornecedor. Confira se a sua versão está atualizada, se o contrato cobre essas mudanças e quais configurações ficam por conta da sua empresa.
 - **Sistema próprio ou sob medida:** a adaptação é um projeto. Comece pelo diagnóstico (que documentos emite, quantos itens, quais integrações), priorize a emissão correta das notas e depois evolua créditos, apuração e caixa.
-- **Integrações em volta do ERP:** e-commerce, marketplaces, PDV e sistemas de cobrança também calculam ou enviam valores. Não basta atualizar o ERP se a loja virtual continua mandando o pedido no formato antigo.
+- **[Integrações](/blog/integracao-de-sistemas-api-erp-crm) em volta do ERP:** e-commerce, marketplaces, PDV e sistemas de cobrança também calculam ou enviam valores. Não basta atualizar o ERP se a loja virtual continua mandando o pedido no formato antigo.
 
 ## Como a Kafé Apps ajuda na adaptação
 
