@@ -1,0 +1,189 @@
+---
+/**
+ * Faixa de aviso acima do cabeçalho (só no computador).
+ *
+ * Aparece nas páginas que passam `faixa` para o layout Base. Ao rolar, a faixa
+ * sobe com a página e o cabeçalho ocupa o lugar dela. Quem fecha não vê mais
+ * esta faixa neste navegador; para anunciar outra coisa, troque o `id`.
+ */
+import Icon from './Icon.astro';
+import { getMaterial } from '../data/materiais';
+
+const material = getMaterial('relatorio-de-tendencias-2027')!;
+const id = 'relatorio-2027';
+---
+
+<script is:inline define:vars={{ id }}>
+	try {
+		if (localStorage.getItem('kafe-faixa-fechada') === id) document.documentElement.classList.add('sem-faixa');
+	} catch (e) {}
+</script>
+<aside class="faixa" aria-label="Novidade" data-faixa={id}>
+	<div class="container faixa-inner">
+		<a class="faixa-link" href={`/materiais/${material.slug}`} data-faixa-link>
+			<span class="faixa-tag">Novo</span>
+			<span class="faixa-texto">
+				<strong>{material.titulo}:</strong> as 8 mudanças que vão mexer na sua empresa no ano que vem.
+			</span>
+			<span class="faixa-cta">Baixe grátis <Icon name="arrow" size={16} /></span>
+		</a>
+		<button type="button" class="faixa-fechar" aria-label="Fechar aviso" data-faixa-fechar>
+			<Icon name="close" size={16} />
+		</button>
+	</div>
+</aside>
+
+<script>
+	const faixa = document.querySelector<HTMLElement>('[data-faixa]');
+	const root = document.documentElement;
+
+	if (faixa) {
+		// O cabeçalho fica logo abaixo da faixa e sobe junto com ela até encostar no topo.
+		let ticking = false;
+		const update = () => {
+			root.style.setProperty('--faixa-top', `${Math.max(0, faixa.offsetHeight - window.scrollY)}px`);
+			ticking = false;
+		};
+		const schedule = () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(update);
+			}
+		};
+		window.addEventListener('scroll', schedule, { passive: true });
+		window.addEventListener('resize', schedule);
+		update();
+
+		faixa.querySelector('[data-faixa-fechar]')?.addEventListener('click', () => {
+			root.classList.add('sem-faixa');
+			update();
+			try {
+				localStorage.setItem('kafe-faixa-fechada', faixa.dataset.faixa ?? '');
+			} catch {
+				// Sem armazenamento (aba anônima, por exemplo): fecha só nesta visita.
+			}
+		});
+	}
+</script>
+
+<style>
+	.faixa {
+		display: none;
+	}
+
+	@media (min-width: 1024px) {
+		.faixa {
+			position: relative;
+			z-index: 101;
+			display: block;
+			height: 44px;
+			border-bottom: 1px solid rgb(var(--brand-rgb) / 0.28);
+			background:
+				linear-gradient(90deg, rgb(var(--brand-rgb) / 0.2), rgb(var(--brand-rgb) / 0.06) 70%),
+				var(--accent-tint);
+		}
+
+		:global(html.tem-faixa) {
+			--faixa-top: 44px;
+		}
+	}
+
+	:global(html.sem-faixa) .faixa {
+		display: none;
+	}
+
+	:global(html.tem-faixa.sem-faixa) {
+		--faixa-top: 0px;
+	}
+
+	.faixa-inner {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		height: 100%;
+	}
+
+	.faixa-link {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+		height: 100%;
+		padding-inline: 48px;
+		font-size: 0.875rem;
+		color: var(--text-muted);
+	}
+
+	.faixa-tag {
+		flex: none;
+		padding: 3px 9px;
+		border: 1px solid rgb(var(--brand-rgb) / 0.55);
+		border-radius: var(--radius-pill);
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent-hover);
+	}
+
+	.faixa-texto {
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+	}
+
+	.faixa-texto strong {
+		font-weight: 600;
+		color: var(--text);
+	}
+
+	.faixa-cta {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-weight: 600;
+		color: var(--text);
+		text-decoration: underline;
+		text-decoration-color: rgb(var(--brand-rgb) / 0.6);
+		text-underline-offset: 4px;
+	}
+
+	.faixa-cta :global(svg) {
+		transition: transform 0.3s var(--ease-out);
+	}
+
+	.faixa-link:hover .faixa-cta {
+		text-decoration-color: currentColor;
+	}
+
+	.faixa-link:hover .faixa-cta :global(svg) {
+		transform: translateX(3px);
+	}
+
+	.faixa-fechar {
+		position: absolute;
+		right: 0;
+		top: 50%;
+		display: grid;
+		place-items: center;
+		width: 32px;
+		height: 32px;
+		margin-right: -8px;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		color: var(--text-muted);
+		cursor: pointer;
+		transform: translateY(-50%);
+		transition:
+			color 0.2s ease,
+			background-color 0.2s ease;
+	}
+
+	.faixa-fechar:hover {
+		color: var(--text);
+		background: rgb(var(--fg-rgb) / 0.08);
+	}
+</style>

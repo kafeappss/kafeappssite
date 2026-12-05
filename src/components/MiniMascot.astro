@@ -393,7 +393,7 @@ const shortcuts: { label: string; icon: IconKey; href: string; external?: boolea
 	.mini {
 		--mini-size: 36px;
 		position: fixed;
-		top: calc((var(--header-h) - var(--mini-size)) / 2);
+		top: calc((var(--header-h) - var(--mini-size)) / 2 + var(--faixa-top, 0px));
 		right: calc(var(--gutter) + 56px);
 		z-index: 101;
 		transition:
@@ -649,7 +649,7 @@ const shortcuts: { label: string; icon: IconKey; href: string; external?: boolea
 
 	.mini-panel {
 		position: fixed;
-		top: calc(var(--header-h) - 4px);
+		top: calc(var(--header-h) - 4px + var(--faixa-top, 0px));
 		right: 12px;
 		z-index: 102;
 		display: flex;
@@ -686,7 +686,7 @@ const shortcuts: { label: string; icon: IconKey; href: string; external?: boolea
 
 	@media (min-width: 1100px) {
 		.mini-panel {
-			top: calc((var(--header-h) - 36px) / 2 + 46px);
+			top: calc((var(--header-h) - 36px) / 2 + 46px + var(--faixa-top, 0px));
 			/* Alinhado pela direita com o mascote. */
 			right: max(14px, ((100vw - min(100vw - 2 * var(--gutter), var(--container))) / 2 - 36px) / 2);
 			max-height: min(680px, calc(100dvh - 90px));

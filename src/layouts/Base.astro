@@ -4,6 +4,7 @@ import '@fontsource-variable/figtree';
 import '../styles/global.css';
 
 import Header from '../components/Header.astro';
+import Faixa from '../components/Faixa.astro';
 import Footer from '../components/Footer.astro';
 import LiquidCanvas from '../components/LiquidCanvas.astro';
 import AsciiField from '../components/AsciiField.astro';
@@ -24,6 +25,8 @@ interface Props {
 	noindex?: boolean;
 	/** Dados estruturados extras (schema.org) desta página. */
 	schema?: Record<string, unknown>[];
+	/** Mostra a faixa de aviso acima do cabeçalho (só no computador). */
+	faixa?: boolean;
 }
 
 const {
@@ -33,6 +36,7 @@ const {
 	type = 'website',
 	noindex = false,
 	schema = [],
+	faixa = false,
 } = Astro.props;
 
 const fullTitle = title
@@ -70,7 +74,7 @@ const structuredData = [organization, ...schema];
 
 <!doctype html>
 <!-- data-liquid-style: "solid" (formas sólidas que se montam) ou "liquid" (gotas que se fundem). -->
-<html lang="pt-BR" data-liquid-style="solid">
+<html lang="pt-BR" data-liquid-style="solid" class:list={[{ 'tem-faixa': faixa }]}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -115,6 +119,7 @@ const structuredData = [organization, ...schema];
 		<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 		<AsciiField />
 		{site.mascot && <LiquidCanvas />}
+		{faixa && <Faixa />}
 		<Header />
 		{!site.mascot && <MiniMascot />}
 		<main id="conteudo">

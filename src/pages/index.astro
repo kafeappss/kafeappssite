@@ -75,6 +75,7 @@ const capabilities = [
 ---
 
 <Base
+	faixa
 	description="A Kafé Apps cria aplicativos, plataformas, sistemas e soluções de IA sob medida, em código e com engenharia acelerada por IA. Software house de Jaraguá do Sul (SC) que atende todo o Brasil."
 >
 	<!-- Início: o mascote (no celular, como no Zirtuno: título curto, mascote grande e "Diga oi") -->
@@ -447,6 +448,13 @@ const capabilities = [
 		min-height: 100svh;
 		padding-top: calc(var(--header-h) + 40px);
 		padding-bottom: 120px;
+	}
+
+	/* Com a faixa de aviso no topo (Faixa.astro), a primeira tela continua cabendo inteira. */
+	@media (min-width: 1024px) {
+		:global(html.tem-faixa:not(.sem-faixa)) .hero {
+			min-height: calc(100svh - 44px);
+		}
 	}
 
 	.hero-inner {

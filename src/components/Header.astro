@@ -185,7 +185,8 @@ const whatsapp = whatsappLink();
 	/* Volta devagar, deslizando e aparecendo aos poucos. */
 	.site-header {
 		position: fixed;
-		inset: 0 0 auto;
+		/* --faixa-top: espaço da faixa de aviso acima do cabeçalho (Faixa.astro). */
+		inset: var(--faixa-top, 0px) 0 auto;
 		z-index: 100;
 		transition:
 			transform 0.8s var(--ease-out),
