@@ -1,7 +1,7 @@
 ---
 title: 'Sistema legado: modernizar aos poucos ou refazer do zero?'
 description: 'Quando modernizar um sistema legado aos poucos e quando refazer do zero: sinais, caminhos possíveis, os riscos da troca em bloco e um plano por etapas.'
-date: 2026-12-14
+date: 2026-12-13
 author: 'Equipe Kafé Apps'
 tags: ['sistema legado', 'modernização de sistemas', 'software sob medida', 'integração de sistemas']
 draft: true

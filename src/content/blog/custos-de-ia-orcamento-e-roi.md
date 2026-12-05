@@ -1,7 +1,7 @@
 ---
 title: 'Custos de IA: como controlar a conta e provar o retorno'
 description: 'Como a conta de uma IA no seu sistema se forma, cinco formas de baixá-la, por que alerta não é limite e como calcular o retorno pelo custo por resultado.'
-date: 2026-12-15
+date: 2026-12-14
 author: 'Equipe Kafé Apps'
 tags: ['inteligência artificial', 'custos', 'roi', 'gestão']
 draft: true

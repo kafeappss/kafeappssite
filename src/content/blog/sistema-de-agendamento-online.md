@@ -1,7 +1,7 @@
 ---
 title: 'Sistema de agendamento online: como funciona e quanto custa'
 description: 'Como funciona um sistema de agendamento online, o que reduz as faltas, sinal por Pix, lembretes no WhatsApp, regras das lojas de apps e como calcular o custo.'
-date: 2026-12-11
+date: 2026-12-10
 author: 'Equipe Kafé Apps'
 tags: ['agendamento', 'sistema sob medida', 'pix', 'whatsapp']
 draft: true

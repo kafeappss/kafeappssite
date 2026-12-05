@@ -1,7 +1,7 @@
 ---
 title: 'Black Friday 2026: o que o pico ensinou ao seu e-commerce'
 description: 'Os números da Black Friday 2026 e o que eles mostram sobre picos de acesso. Um checklist técnico para preparar loja, ERP e pagamentos para o Natal e 2027.'
-date: 2026-12-06
+date: 2026-12-05
 tags: ['e-commerce', 'black friday', 'escalabilidade', 'integração de sistemas']
 draft: true
 approved: true

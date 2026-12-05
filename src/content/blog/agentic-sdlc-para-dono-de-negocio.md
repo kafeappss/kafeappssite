@@ -1,7 +1,7 @@
 ---
 title: 'Agentic SDLC explicado para quem é dono do negócio'
 description: 'Siga um pedido do dono do negócio até a produção num ciclo com agentes de IA: quem faz o quê, quem aprova cada etapa e o que nunca fica só com o agente.'
-date: 2026-12-15
+date: 2026-12-14
 author: 'Equipe Kafé Apps'
 tags: ['agentes de ia', 'desenvolvimento de software', 'inteligência artificial', 'processo']
 draft: true

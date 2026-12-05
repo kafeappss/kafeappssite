@@ -1,7 +1,7 @@
 ---
 title: 'Open Finance para empresas: o que dá para construir'
 description: 'Quem pode usar as APIs do Open Finance, o que a Resolução Conjunta 21 mudou, o que dá para construir com dados e pagamentos e como desenhar o produto.'
-date: 2026-12-10
+date: 2026-12-09
 author: 'Equipe Kafé Apps'
 tags: ['open finance', 'pix', 'pagamentos', 'integração']
 draft: true

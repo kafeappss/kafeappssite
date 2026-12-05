@@ -1,7 +1,7 @@
 ---
 title: '5 sinais de que a planilha da empresa não aguenta mais'
 description: 'Cinco sinais de que a planilha da empresa chegou ao limite, um teste de 10 minutos para cada um e o passo certo: arrumar, automatizar ou trocar por um sistema.'
-date: 2026-12-12
+date: 2026-12-11
 author: 'Gileade Bazilio'
 tags: ['planilhas', 'automação de processos', 'sistema de gestão', 'transformação digital']
 draft: true

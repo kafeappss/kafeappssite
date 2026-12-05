@@ -1,7 +1,7 @@
 ---
 title: 'Emissor Nacional da NFS-e no Simples: o que muda no seu ERP'
 description: 'Desde 1º de novembro de 2026, ME e EPP do Simples emitem NFS-e pelo Emissor Nacional. Veja o que muda no seu sistema, na integração com o ERP e em 2027.'
-date: 2026-12-06
+date: 2026-12-05
 tags: ['nfs-e', 'simples nacional', 'reforma tributária', 'erp', 'integração de sistemas']
 draft: true
 approved: true

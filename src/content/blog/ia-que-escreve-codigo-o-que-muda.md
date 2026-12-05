@@ -1,7 +1,7 @@
 ---
 title: 'IA que escreve código: o que muda para quem contrata'
 description: 'Amazon Ergo e Vercel Board mostram que escrever código ficou barato e trocável. Quem contrata deve cuidar de especificação, revisão, dados e portabilidade.'
-date: 2026-12-09
+date: 2026-12-08
 author: 'Equipe Kafé Apps'
 tags: ['inteligência artificial', 'desenvolvimento de software', 'contratação', 'agentes de ia']
 draft: true

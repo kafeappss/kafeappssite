@@ -1,7 +1,7 @@
 ---
 title: 'LGPD e multas da ANPD: o que o seu sistema precisa ter'
 description: 'A ANPD encerrou a consulta que revisa as regras das multas da LGPD. Veja como as sanções funcionam hoje e o que o sistema da sua empresa precisa ter.'
-date: 2026-12-06
+date: 2026-12-05
 tags: ['lgpd', 'segurança da informação', 'anpd', 'desenvolvimento de software']
 draft: true
 approved: true

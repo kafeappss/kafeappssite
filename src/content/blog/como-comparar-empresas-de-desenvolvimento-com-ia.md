@@ -1,7 +1,7 @@
 ---
 title: 'Como comparar empresas de desenvolvimento de software com IA'
 description: 'Um método para comparar empresas de desenvolvimento com IA lado a lado: mesmo briefing, scorecard com pesos, registros públicos e um piloto curto.'
-date: 2026-12-17
+date: 2026-12-16
 author: 'Gileade Bazilio'
 tags: ['contratação', 'software house', 'inteligência artificial', 'desenvolvimento de software']
 draft: true
