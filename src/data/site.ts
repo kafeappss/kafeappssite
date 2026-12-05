@@ -27,7 +27,7 @@ export const site = {
 	 * texto, sem o mascote e sem as formas. Para trazê-lo de volta, use true.
 	 */
 	mascot: false,
-	ceo: 'Danilo Fonseca',
+	ceo: 'Gileade Bazilio',
 	location: {
 		city: 'Jaraguá do Sul',
 		state: 'SC',
