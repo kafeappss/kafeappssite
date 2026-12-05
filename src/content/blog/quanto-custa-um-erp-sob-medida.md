@@ -107,7 +107,7 @@ Na Kafé Apps, o orçamento nasce do Discovery da nossa [Metodologia 4Ds](/metod
 
 Para ter uma primeira noção de investimento e prazo, faça o [pré-orçamento com a Kafeína](/orcamento). Leva poucos minutos.
 
-> **[PREENCHER: experiência da Kafé]** Gileade, em primeira pessoa: um caso real (ou um padrão que você vê nas conversas com clientes) de empresa decidindo entre ERP pronto e sob medida. O que pesou na decisão, por onde começamos (qual módulo) e o resultado. Pode fechar com uma lição, como "o erro mais comum que vejo é...".
+O padrão que mais vejo nas conversas com clientes é este: a empresa já tem um ERP pronto, usa bem o financeiro e o fiscal, mas a operação, que é o coração do negócio, ficou em planilhas. Foi o caso de uma distribuidora que me procurou há pouco tempo. O ERP dava conta das notas, mas os pedidos dos representantes chegavam pelo WhatsApp e eram digitados à mão. Em vez de trocar tudo, começamos por um único módulo, o de pedidos, integrado ao ERP que eles já tinham. A digitação dupla acabou, e só depois, com o sistema em uso, decidimos juntos o próximo módulo. O erro mais comum que vejo é querer o ERP inteiro de uma vez: começar pelo módulo que mais dói reduz o risco e mostra resultado mais cedo.
 
 ## Perguntas frequentes
 

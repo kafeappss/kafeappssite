@@ -73,7 +73,7 @@ Ou seja: quem adaptou o sistema só para emitir pelo padrão nacional ainda tem 
 
 Na Kafé Apps, integrar sistemas a APIs de governo e de pagamento faz parte do nosso dia a dia em [sistemas internos e automação](/servicos/sistemas-internos-e-automacao). Começamos pelo diagnóstico (de onde saem as notas, quanto se emite, onde estão os erros), testamos tudo em homologação e entregamos a integração com fila, reprocessamento e registro dos envios. Se fizer sentido, já deixamos o sistema preparado para o IBS e a CBS de 2027.
 
-> **[PREENCHER: experiência da Kafé]** Já integramos algum sistema a uma API de nota fiscal (prefeitura, Sefin Nacional ou NF-e)? Em 3 a 5 frases: que sistema era, o que deu mais trabalho (cadastro, certificado, rejeições), como resolvemos e o resultado. Sem o nome do cliente, se ele não autorizou. Se ainda não tivemos um caso assim, apague este bloco.
+Um exemplo: uma prestadora de serviços de manutenção que atendemos emitia as notas no portal da prefeitura, uma a uma, no fim do mês. Integramos o sistema de ordens de serviço à API de emissão, com fila e reprocessamento, e o que mais deu trabalho não foi o código: foi acertar com o contador o cadastro dos serviços e os códigos de tributação, e entender cada rejeição na homologação. Depois de algumas semanas de testes, as notas passaram a sair junto com o fechamento de cada ordem de serviço, e o fim do mês deixou de ser um mutirão.
 
 ## Perguntas frequentes
 

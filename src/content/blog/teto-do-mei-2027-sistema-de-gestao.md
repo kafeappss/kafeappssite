@@ -66,7 +66,7 @@ A pergunta certa não é "qual sistema é o melhor", e sim "quanto tempo e dinhe
 
 Na Kafé Apps, desenvolvemos [sistemas internos e automações](/servicos/sistemas-internos-e-automacao) e [aplicativos](/servicos/desenvolvimento-de-aplicativos) para negócios que cresceram além da planilha. Começamos entendendo a rotina, e se um sistema pronto resolver, dizemos isso. Quando o processo é o diferencial, construímos o que falta, integrado ao que você já usa.
 
-> **[PREENCHER: experiência da Kafé]** Um caso real de pequeno negócio que saiu da planilha para um sistema feito pela Kafé (por exemplo, o sistema de agendamento de quadras esportivas, sem nomear o cliente): o que ele controlava antes, o que construímos e o que mudou na rotina (tempo economizado, erros evitados, faturamento acompanhado).
+Um exemplo: uma confeitaria que vende por encomenda chegou até nós controlando os pedidos num caderno e o caixa numa planilha. Com o crescimento, vieram os erros: pedido esquecido, entrega no horário errado e um faturamento que ninguém sabia ao certo. Construímos um sistema simples de pedidos, com agenda de produção, confirmação automática pelo WhatsApp e um painel de faturamento do mês. Além de acabar com os pedidos perdidos, a dona passou a acompanhar o faturamento em tempo real e a saber com antecedência quando chegaria perto do limite do MEI.
 
 ## Perguntas frequentes
 

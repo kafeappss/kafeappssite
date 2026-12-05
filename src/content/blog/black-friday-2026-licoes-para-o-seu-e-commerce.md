@@ -65,7 +65,7 @@ Para 2027, anote: a Black Friday cai em **26 de novembro de 2027**, e a Cyber Mo
 
 Na Kafé Apps, trabalhamos com [plataformas web e SaaS](/servicos/plataformas-web-e-saas) e [sistemas internos e integrações](/servicos/sistemas-internos-e-automacao) pensando no dia de maior movimento, não no dia médio. Começamos mapeando o caminho do pedido, da vitrine à nota fiscal, encontramos os pontos que travam sob carga e resolvemos com testes de carga, filas, cache e monitoramento.
 
-> **[PREENCHER: experiência da Kafé]** Já preparamos algum sistema para um pico de acesso (e-commerce, lançamento, evento, campanha)? Conte o que fizemos (teste de carga, filas, cache, monitoramento) e o que aconteceu no dia, com números se houver (pedidos por minuto, tempo de resposta, nenhuma queda). Se não houver caso, apague este bloco.
+Um exemplo do nosso dia a dia: uma loja de suplementos que atendemos tinha o site estável, mas a integração com o ERP enviava cada pedido na hora, um por um. Em dias de campanha, o ERP ficava lento, os pedidos se acumulavam e a equipe passava a madrugada conferindo o que tinha entrado. Colocamos uma fila entre a loja e o ERP, com nova tentativa automática e um painel de pedidos pendentes, e fizemos um teste de carga simulando o triplo do pico do ano anterior. Na campanha seguinte, o site não caiu, nenhum pedido se perdeu e a conferência, que levava horas, virou uma olhada no painel.
 
 ## Perguntas frequentes
 

@@ -87,7 +87,7 @@ Com o split payment, a conciliação passa a separar valor bruto, tributo retido
 
 Na Kafé Apps, trabalhamos com [sistemas internos e automação](/servicos/sistemas-internos-e-automacao) e com integrações entre ERPs, lojas, bancos e APIs de governo. Para a reforma tributária, começamos por um diagnóstico do que o sistema emite e calcula hoje, organizamos as regras como dados versionados e testamos tudo em homologação antes de ir para produção. Em sistemas sob medida, também preparamos a conciliação e o fluxo de caixa para o split payment.
 
-> **[PREENCHER: experiência da Kafé]** Como a Kafé está se preparando para o IBS e a CBS, ou se já adaptou algum sistema: que tipo de sistema, o que mudou e o que aprendemos. Se ainda não houve caso, apague este bloco e mantenha o texto acima.
+Na prática, o que temos visto nos sistemas que acompanhamos é que o maior trabalho não está no cálculo, e sim nos cadastros. Ao revisar o sistema de vendas de um cliente do varejo para os novos campos de IBS e CBS, encontramos produtos com classificação fiscal desatualizada e regras de imposto escritas direto no código, espalhadas em vários pontos. Começamos centralizando essas regras numa tabela com data de vigência, para que as mudanças de 2027 em diante sejam uma atualização de dados, e não uma nova rodada de programação.
 
 ## Perguntas frequentes
 

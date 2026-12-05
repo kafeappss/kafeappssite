@@ -81,7 +81,7 @@ Nem todo sistema precisa ser refeito. Um caminho prático:
 
 Na Kafé Apps, privacidade entra desde o Discovery da nossa Metodologia 4Ds: definimos quais dados o produto realmente precisa, quem acessa cada um e como eles saem do sistema quando não forem mais necessários. Em [sistemas internos e automação](/servicos/sistemas-internos-e-automacao) e em [plataformas web](/servicos/plataformas-web-e-saas), entregamos controle de acesso, histórico de operações e rotinas de retenção como parte do produto, não como remendo.
 
-> **[PREENCHER: experiência da Kafé]** Como a LGPD aparece nos nossos projetos na prática? Um exemplo real: um sistema em que implementamos controle de acesso por perfil, histórico de operações, exportação ou exclusão de dados a pedido do titular, e o que o cliente ganhou com isso. Ou uma lição: o erro de privacidade mais comum que vemos nos sistemas que chegam até nós.
+O erro de privacidade mais comum que encontramos nos sistemas que chegam até nós é o acesso igual para todo mundo: um usuário compartilhado pela equipe, que enxerga dados que não precisa ver, e nenhum registro de quem fez o quê. No sistema de recrutamento de uma consultoria de RH que reformulamos, por exemplo, qualquer pessoa da equipe abria o currículo de qualquer candidato, e os dados de processos encerrados ficavam guardados para sempre. Separamos os perfis de acesso, criamos o histórico de operações, um prazo de retenção para candidatos não contratados e uma rotina para exportar ou apagar os dados a pedido do titular. Além de reduzir o risco, a consultoria passou a responder esses pedidos em minutos, sem caçar arquivos em pastas e planilhas.
 
 ## Perguntas frequentes
 

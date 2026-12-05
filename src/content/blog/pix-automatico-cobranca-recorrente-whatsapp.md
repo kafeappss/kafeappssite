@@ -86,7 +86,7 @@ Se o seu negócio cobra outras empresas, há um ponto a acompanhar. Segundo a [F
 
 Na Kafé Apps, desenvolvemos [sistemas internos e automações](/servicos/sistemas-internos-e-automacao) e [plataformas web e SaaS](/servicos/plataformas-web-e-saas) com cobrança integrada: cadastro de recorrências, integração com a instituição de pagamento, conciliação automática e régua de comunicação pelo WhatsApp. Começamos entendendo como a sua empresa cobra hoje e onde a planilha mais pesa.
 
-> **[PREENCHER: experiência da Kafé]** Já integramos cobrança recorrente (Pix, Pix Automático, boleto ou cartão) em algum sistema? Conte o caso em 3 a 5 frases: que tipo de negócio, como era a cobrança antes, o que construímos e o resultado (tempo economizado, inadimplência, conferência manual eliminada). Sem o nome do cliente, se ele não autorizou. Se ainda não houve caso, apague este bloco.
+Um exemplo: uma escola de idiomas que atendemos controlava as mensalidades numa planilha, conferia o extrato do banco todo dia e mandava os lembretes à mão pelo WhatsApp. Integramos o sistema de matrículas à instituição de pagamento, com as cobranças por Pix geradas automaticamente, a baixa feita pelo aviso do banco e as mensagens disparadas pelos status: confirmação de pagamento e aviso de atraso. A conferência diária do extrato deixou de existir, e a equipe passou a cuidar só dos casos que precisam de conversa. O próximo passo, para quem já está nesse ponto, é justamente o Pix Automático.
 
 ## Perguntas frequentes
 

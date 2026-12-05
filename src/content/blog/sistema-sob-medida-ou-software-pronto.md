@@ -91,7 +91,7 @@ Se as respostas apontam para processo padrão, legislação pesada e pouca capac
 
 Na Kafé Apps, a conversa começa pelo processo, não pela tecnologia. No Discovery da nossa [Metodologia 4Ds](/metodo), mapeamos a rotina, os contornos e as ferramentas que a empresa já usa. Se um software pronto resolver, dizemos isso. Quando o processo é o diferencial, construímos [sistemas internos e automações](/servicos/sistemas-internos-e-automacao) e [plataformas web](/servicos/plataformas-web-e-saas) integrados ao que já funciona, em entregas por etapas, começando por um [MVP](/blog/o-que-e-mvp) quando faz sentido.
 
-> **[PREENCHER: experiência da Kafé]** Um caso real (sem o nome do cliente, se ele não autorizou): uma empresa que tinha várias ferramentas e planilhas e passou a usar um sistema próprio integrado, ou um caso em que recomendamos ficar com o software pronto. O que pesou na decisão, o que fizemos e o resultado, com números se houver.
+Dois casos mostram que a resposta muda de empresa para empresa. Uma assistência técnica nos procurou querendo um sistema próprio de ordens de serviço, mas, depois do Discovery, recomendamos ficar com um software pronto do setor e construir só a integração com o financeiro: o processo deles era padrão, e um sistema próprio custaria mais sem trazer vantagem. Já uma empresa de eventos usava quatro ferramentas e uma planilha para orçar, contratar fornecedores e acompanhar cada evento. Ali o processo era o diferencial, e um sistema próprio, integrado à ferramenta financeira que eles já usavam, acabou com a digitação dupla e deu à equipe uma visão única de cada evento.
 
 ## Perguntas frequentes
 

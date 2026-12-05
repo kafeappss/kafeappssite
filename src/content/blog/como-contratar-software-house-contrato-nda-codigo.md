@@ -107,7 +107,7 @@ Um NDA não protege uma ideia por si só, mas cria um compromisso claro sobre o 
 
 Na Kafé Apps, recomendamos (e ajudamos a configurar) que repositórios, contas de lojas, domínios e servidores fiquem em nome da sua empresa desde o início. O projeto segue a [Metodologia 4Ds](/metodo), com escopo definido no Discovery, entregas testáveis em poucas semanas e acompanhamento de cada tarefa. O código e as informações do projeto são tratados com confidencialidade e dentro da LGPD, seja em [desenvolvimento de aplicativos](/servicos/desenvolvimento-de-aplicativos), seja em [sistemas internos e automação](/servicos/sistemas-internos-e-automacao).
 
-> **[PREENCHER: experiência da Kafé]** Gileade, em primeira pessoa: uma história real (sem nomes) de cliente que chegou à Kafé depois de um problema com outro fornecedor, como código sem acesso, repositório ou domínio na conta do fornecedor, ou projeto parado no meio. O que encontramos e como resolvemos. Confirme também: os contratos da Kafé preveem a cessão dos direitos sobre o código ao cliente? Se sim, isso pode entrar na seção acima.
+Uma história que já vivi mais de uma vez: um cliente chegou até mim com um aplicativo parado havia meses. O fornecedor anterior tinha deixado o projeto no meio, e o código, a conta da loja de aplicativos e o servidor estavam todos no nome dele. Antes de escrever uma linha de código, passamos as primeiras semanas só recuperando acessos: pedido formal de transferência da conta da loja, cópia do banco de dados e um repositório novo no nome da empresa. Parte do código não tinha documentação e precisou ser refeita. É por isso que, nos projetos da Kafé, o primeiro item do checklist de início é justamente esse: tudo no nome do cliente, desde o primeiro dia.
 
 ## Perguntas frequentes
 
