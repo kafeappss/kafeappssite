@@ -56,7 +56,7 @@ export const site = {
 		 * para ficar no código do site. Com ela, os contatos chegam no e-mail em
 		 * que a chave foi criada (gileade@kafeapps.com.br).
 		 */
-		formAccessKey: '' as string,
+		formAccessKey: 'e8a28648-b8de-406c-8d70-e1b23f0f3b9f',
 		/**
 		 * true = o formulário de contato também envia para o destino acima.
 		 * false = ele abre o WhatsApp (ou o e-mail) com a mensagem pronta.
