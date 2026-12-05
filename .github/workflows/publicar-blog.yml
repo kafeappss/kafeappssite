@@ -1,13 +1,14 @@
 name: Publicar artigo da fila
 
 # Publica um artigo aprovado por horário: 8h, 13h e 19h em Brasília (UTC-3).
-# O GitHub pode atrasar alguns minutos os horários agendados.
+# O GitHub atrasa e às vezes pula execuções agendadas. Por isso o robô roda a
+# cada 30 minutos, das 8h às 20h de Brasília, e o script só publica quando um
+# horário já passou e o artigo dele ainda não saiu (--se-devido): uma execução
+# perdida é compensada na seguinte e nada sai antes da hora.
 # Para publicar o próximo da fila agora: aba Actions > "Publicar artigo da fila" > Run workflow.
 on:
   schedule:
-    - cron: '5 11 * * *'
-    - cron: '5 16 * * *'
-    - cron: '5 22 * * *'
+    - cron: '12,42 11-23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,7 +28,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - id: fila
-        run: node scripts/publicar-proximo.mjs
+        run: node scripts/publicar-proximo.mjs ${{ github.event_name == 'schedule' && '--se-devido' || '' }}
       # Só envia se o site continuar compilando com o artigo publicado.
       - if: steps.fila.outputs.slug != ''
         run: npm ci && npm run build

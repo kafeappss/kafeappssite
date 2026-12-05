@@ -1,7 +1,12 @@
 /**
- * Fila de publicação do blog. Roda pelo GitHub Actions às 8h, 13h e 19h
- * (horário de Brasília; ver .github/workflows/publicar-blog.yml) e publica UM
- * artigo por vez: o primeiro rascunho da fila.
+ * Fila de publicação do blog. Publica UM artigo por vez (o primeiro da fila)
+ * em cada horário: 8h, 13h e 19h (Brasília).
+ *
+ * O GitHub Actions (ver .github/workflows/publicar-blog.yml) roda o script a
+ * cada 30 minutos com --se-devido: ele só publica quando um horário já passou
+ * e o artigo daquele horário ainda não saiu. Assim, se o GitHub atrasar ou
+ * pular uma execução, a seguinte compensa, e nada sai antes da hora.
+ * Rodado à mão (sem --se-devido), publica o próximo da fila na hora.
  *
  * Entra na fila o artigo que está, ao mesmo tempo:
  *   - como rascunho (draft: true);
@@ -12,7 +17,7 @@
  *
  * Ao publicar, o artigo vira draft: false, ganha a data de hoje e sai da fila.
  *
- * Uso: node scripts/publicar-proximo.mjs [--dry-run] [--hoje=AAAA-MM-DD]
+ * Uso: node scripts/publicar-proximo.mjs [--dry-run] [--se-devido] [--hoje=AAAA-MM-DD] [--agora=HH:MM]
  */
 import { appendFileSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,12 +25,17 @@ import { join } from 'node:path';
 const DIR = 'src/content/blog';
 // Mesma lista de src/scripts/placeholders.ts; mesma ordem de src/scripts/queue.ts.
 const MARKERS = ['[PREENCHER'];
+// Horários de publicação em Brasília (um artigo em cada).
+const HORARIOS = [8, 13, 19];
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
-const today =
-	args.find((arg) => arg.startsWith('--hoje='))?.slice('--hoje='.length) ??
-	new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const seDevido = args.includes('--se-devido');
+const arg = (name) => args.find((item) => item.startsWith(`--${name}=`))?.slice(name.length + 3);
+const today = arg('hoje') ?? new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const now =
+	arg('agora') ??
+	new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
 
 /** Lê o valor de um campo simples do cabeçalho (frontmatter). */
 const field = (frontmatter, name) => {
@@ -58,6 +68,16 @@ const queue = posts
 for (const post of posts.filter((post) => post.draft && post.approved && !queue.includes(post))) {
 	const reason = post.pending ? 'tem [PREENCHER] no texto' : `data de publicação ${post.date}`;
 	console.log(`Aguardando: ${post.file} (${reason})`);
+}
+
+// Quantos horários de hoje já passaram e quantos artigos já saíram hoje.
+if (seDevido) {
+	const devidos = HORARIOS.filter((hora) => hora <= Number(now.slice(0, 2))).length;
+	const publicadosHoje = posts.filter((post) => !post.draft && post.date === today).length;
+	if (publicadosHoje >= devidos) {
+		console.log(`Nada a publicar às ${now}: ${publicadosHoje} artigo(s) hoje para ${devidos} horário(s) já passado(s).`);
+		process.exit(0);
+	}
 }
 
 const next = queue[0];

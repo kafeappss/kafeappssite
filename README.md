@@ -146,7 +146,7 @@ A configuração do painel (campos, rótulos e dicas de cada campo) fica em `.pa
 
 **Autor.** O padrão é **Equipe Kafé Apps**. Nos artigos mais pessoais, escolha **Gileade Bazilio**: o nome aparece com o @ e o link do perfil, e o Google recebe a autoria como pessoa. Os autores (nome, @, link, cargo e bio) ficam em `src/data/authors.ts`; com a bio preenchida, o artigo ganha o quadro "Sobre o autor" no fim.
 
-**Publicação automática (fila).** Depois de revisar a prévia, marque **Aprovado para publicar** e salve. O artigo entra na fila e um robô do GitHub publica **um artigo por horário, às 8h, 13h e 19h** (horário de Brasília), sozinho: ele desmarca Rascunho, troca a data de publicação para o dia, confere se o site continua compilando e salva. A Vercel coloca no ar em 1 ou 2 minutos.
+**Publicação automática (fila).** Depois de revisar a prévia, marque **Aprovado para publicar** e salve. O artigo entra na fila e um robô do GitHub publica **um artigo por horário, às 8h, 13h e 19h** (horário de Brasília), sozinho, normalmente até uns 15 minutos depois do horário. Se o GitHub atrasar ou pular uma execução, o robô tenta de novo a cada 30 minutos, sem nunca adiantar o artigo seguinte. Ao publicar, ele desmarca Rascunho, troca a data de publicação para o dia, confere se o site continua compilando e salva. A Vercel coloca no ar em 1 ou 2 minutos.
 
 - A ordem da fila é a **Data de publicação** (a mais antiga sai primeiro). Ela vale como "não antes de": um artigo aprovado com data futura espera até esse dia.
 - Artigo com marcação `[PREENCHER]` não entra na fila, mesmo aprovado.
