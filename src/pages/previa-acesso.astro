@@ -1,0 +1,104 @@
+---
+/**
+ * Tela de acesso da prévia dos rascunhos. O middleware.ts mostra esta página no
+ * lugar de /blog/previa para quem ainda não entrou com a senha. Fora do Google,
+ * do sitemap e de qualquer menu.
+ */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Área restrita" description="Prévia dos artigos que ainda vão ao ar, só para a equipe da Kafé Apps." noindex>
+	<PageHero
+		liquid="page"
+		eyebrow="Blog · Rascunhos"
+		title="Área <em>restrita.</em>"
+		lead="Aqui ficam os artigos que ainda vão ao ar, só para a equipe da Kafé Apps. Procurando nossos artigos? Eles estão no blog."
+		breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Área restrita' }]}
+	/>
+
+	<section class="section gate-section" data-liquid="rest">
+		<div class="container">
+			<form class="card gate-form" method="post" action="/blog/previa/" data-gate-form>
+				<div class="field">
+					<label for="senha">Senha da equipe</label>
+					<input id="senha" name="senha" type="password" autocomplete="current-password" required />
+				</div>
+				<p class="gate-error" role="alert" data-gate-error hidden>Senha incorreta. Confira e tente de novo.</p>
+				<div class="gate-actions">
+					<button class="btn" type="submit">Entrar <Icon name="arrow" class="arrow" /></button>
+					<a class="btn btn-ghost" href="/blog">Ir para o blog</a>
+				</div>
+			</form>
+		</div>
+	</section>
+</Base>
+
+<script>
+	// Volta para o rascunho que a pessoa tentou abrir e mostra o aviso de senha errada.
+	const form = document.querySelector<HTMLFormElement>('[data-gate-form]');
+	if (form && location.pathname.startsWith('/blog/previa')) form.action = location.pathname;
+	if (new URLSearchParams(location.search).has('erro')) {
+		document.querySelector('[data-gate-error]')?.removeAttribute('hidden');
+	}
+</script>
+
+<style>
+	.gate-section {
+		padding-top: 0;
+	}
+
+	.gate-form {
+		display: grid;
+		gap: 20px;
+		max-width: 520px;
+		padding: clamp(24px, 4vw, 40px);
+	}
+
+	.field {
+		display: grid;
+		gap: 8px;
+	}
+
+	label {
+		font-size: var(--fs-small);
+		font-weight: 500;
+		color: var(--text);
+	}
+
+	input {
+		width: 100%;
+		min-height: 52px;
+		padding: 14px 16px;
+		border-radius: var(--radius-sm);
+		border: 1px solid var(--line-strong);
+		background: rgb(var(--bg-rgb) / 0.55);
+		color: var(--text);
+		font-size: 1rem;
+		appearance: none;
+		transition: border-color 0.25s ease;
+	}
+
+	input:hover {
+		border-color: rgb(var(--fg-rgb) / 0.3);
+	}
+
+	.gate-error {
+		padding: 12px 16px;
+		border-radius: var(--radius-sm);
+		border: 1px solid rgb(235 87 87 / 0.5);
+		color: #eb5757;
+		font-size: var(--fs-small);
+	}
+
+	.gate-error[hidden] {
+		display: none;
+	}
+
+	.gate-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+	}
+</style>

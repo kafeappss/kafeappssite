@@ -3,15 +3,22 @@
  * entregar a página (Routing Middleware); no `npm run dev` e no
  * `npm run preview` a prévia abre sem senha.
  *
+ * Quem não entrou vê a tela "Área restrita" (src/pages/previa-acesso.astro) no
+ * mesmo endereço. Com a senha certa, o navegador guarda o acesso por 30 dias.
  * A senha fica na variável PREVIA_SENHA (Vercel > Settings > Environment
- * Variables). Sem ela, a prévia fica bloqueada para todo mundo. O navegador
- * pede usuário e senha: o usuário pode ser qualquer um.
+ * Variables); trocar a senha encerra os acessos guardados. Sem a variável,
+ * nenhuma senha funciona.
  */
-import { timingSafeEqual } from 'node:crypto';
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import { rewrite } from '@vercel/functions';
 
 export const config = {
 	matcher: ['/blog/previa', '/blog/previa/:path*'],
 };
+
+const COOKIE = 'kafe_previa';
+const THIRTY_DAYS = 60 * 60 * 24 * 30;
+const LOGIN_PAGE = '/previa-acesso/';
 
 const sameText = (a: string, b: string) => {
 	const left = Buffer.from(a);
@@ -19,29 +26,40 @@ const sameText = (a: string, b: string) => {
 	return left.length === right.length && timingSafeEqual(left, right);
 };
 
-export default function middleware(request: Request) {
-	const password = process.env.PREVIA_SENHA;
-	if (!password) {
-		return new Response('Prévia bloqueada: defina a senha em PREVIA_SENHA na Vercel.', {
-			status: 403,
-			headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
-		});
-	}
+/** O cookie guarda uma assinatura derivada da senha, nunca a senha. */
+const accessToken = (password: string) => createHmac('sha256', password).update('kafe-previa').digest('hex');
 
-	const header = request.headers.get('authorization') ?? '';
-	if (header.startsWith('Basic ')) {
-		const credentials = Buffer.from(header.slice('Basic '.length), 'base64').toString('utf8');
-		const typed = credentials.slice(credentials.indexOf(':') + 1);
-		// Senha certa: segue para a página normalmente.
-		if (sameText(typed, password)) return;
-	}
+const readCookie = (request: Request) =>
+	(request.headers.get('cookie') ?? '')
+		.split(/;\s*/)
+		.find((part) => part.startsWith(`${COOKIE}=`))
+		?.slice(COOKIE.length + 1) ?? '';
 
-	return new Response('Prévia do blog: acesso só com senha.', {
-		status: 401,
-		headers: {
-			'WWW-Authenticate': 'Basic realm="Previa do blog", charset="UTF-8"',
-			'Content-Type': 'text/plain; charset=utf-8',
-			'Cache-Control': 'no-store',
-		},
+const redirect = (location: string, cookie?: string) =>
+	new Response(null, {
+		status: 303,
+		headers: { Location: location, 'Cache-Control': 'no-store', ...(cookie ? { 'Set-Cookie': cookie } : {}) },
 	});
+
+export default async function middleware(request: Request) {
+	const password = process.env.PREVIA_SENHA ?? '';
+	const { pathname } = new URL(request.url);
+
+	// Envio da tela de acesso: confere a senha e volta para o mesmo rascunho.
+	if (request.method === 'POST') {
+		const form = await request.formData().catch(() => null);
+		const typed = String(form?.get('senha') ?? '');
+		if (password && sameText(typed, password)) {
+			return redirect(
+				pathname,
+				`${COOKIE}=${accessToken(password)}; Path=/blog/previa; Max-Age=${THIRTY_DAYS}; HttpOnly; Secure; SameSite=Lax`,
+			);
+		}
+		return redirect(`${pathname}?erro=1`);
+	}
+
+	// Já entrou: segue para a página normalmente.
+	if (password && sameText(readCookie(request), accessToken(password))) return;
+
+	return rewrite(new URL(LOGIN_PAGE, request.url), { headers: { 'Cache-Control': 'no-store' } });
 }
