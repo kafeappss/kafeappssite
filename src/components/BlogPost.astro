@@ -10,8 +10,10 @@ import BlogCard from './BlogCard.astro';
 import CtaSection from './CtaSection.astro';
 import Icon from './Icon.astro';
 import { site } from '../data/site';
+import { authorSchema, getAuthor } from '../data/authors';
 import { formatDate, readingTime } from '../scripts/format';
 import { extractFaq, hasDirectAnswer } from '../scripts/faq';
+import { countPlaceholders } from '../scripts/placeholders';
 
 interface Props {
 	post: CollectionEntry<'blog'>;
@@ -22,6 +24,7 @@ const { post, preview = false } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth === 2);
 const url = new URL(`/blog/${post.id}`, site.url).href;
+const author = getAuthor(post.data.author);
 
 const related = (await getCollection('blog', ({ data, id }) => !data.draft && id !== post.id))
 	.sort((a, b) => {
@@ -35,6 +38,7 @@ const words = post.body?.trim().split(/\s+/).filter(Boolean).length ?? 0;
 const { title, description } = post.data;
 const faq = extractFaq(post.body);
 const directAnswer = hasDirectAnswer(post.body);
+const pending = countPlaceholders(post.body);
 
 // Na prévia, números que ajudam a revisar o SEO antes de publicar.
 const checks = [
@@ -58,6 +62,12 @@ const checks = [
 		ok: directAnswer,
 		hint: 'uma frase em negrito antes do primeiro subtítulo',
 	},
+	{
+		label: 'Trechos a preencher',
+		value: `${pending}`,
+		ok: pending === 0,
+		hint: 'marcações [PREENCHER]; precisa ser 0 para publicar',
+	},
 ];
 
 const articleSchema = {
@@ -74,7 +84,7 @@ const articleSchema = {
 	mainEntityOfPage: url,
 	url,
 	image: new URL('/og.png', site.url).href,
-	author: { '@type': 'Organization', name: post.data.author, url: site.url },
+	author: authorSchema(author),
 	publisher: { '@id': `${site.url}/#organizacao` },
 };
 
@@ -141,7 +151,19 @@ const breadcrumbSchema = {
 					<h1 class="h1 post-title" data-split>{post.data.title}</h1>
 					<p class="lead" data-reveal style="--delay: 0.2s">{post.data.description}</p>
 					<p class="post-meta label" data-reveal style="--delay: 0.3s">
-						<span>{post.data.author}</span>
+						{
+							author.href ? (
+								<span>
+									Por{' '}
+									<a class="post-author" href={author.href} rel="author noopener" target="_blank">
+										{author.name}
+										{author.handle && <span class="post-handle">{author.handle}</span>}
+									</a>
+								</span>
+							) : (
+								<span>{author.name}</span>
+							)
+						}
 						<span aria-hidden="true">·</span>
 						<time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
 						<span aria-hidden="true">·</span>
@@ -171,6 +193,23 @@ const breadcrumbSchema = {
 					<div class="prose">
 						<Content />
 					</div>
+					{
+						author.bio && (
+							<aside class="author-box" aria-label="Sobre o autor">
+								<p class="eyebrow">Sobre o autor</p>
+								<p class="author-name">
+									{author.name}
+									{author.jobTitle && <span>, {author.jobTitle}</span>}
+								</p>
+								<p>{author.bio}</p>
+								{author.href && author.handle && (
+									<a href={author.href} rel="author noopener" target="_blank">
+										{author.handle}
+									</a>
+								)}
+							</aside>
+						)
+					}
 					<aside class="card post-cta">
 						<p class="eyebrow">Kafé Apps</p>
 						<p class="post-cta-title">Tem uma ideia e quer saber por onde começar?</p>
@@ -263,6 +302,48 @@ const breadcrumbSchema = {
 		color: var(--text-dim);
 	}
 
+	.post-author {
+		color: var(--text);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+		text-underline-offset: 3px;
+	}
+
+	.post-author:hover {
+		text-decoration-color: currentColor;
+	}
+
+	.author-box {
+		display: grid;
+		gap: 8px;
+		padding-top: 32px;
+		border-top: 1px solid var(--line);
+		color: var(--text-secondary);
+	}
+
+	.author-name {
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	.author-name span {
+		font-weight: 400;
+		color: var(--text-secondary);
+	}
+
+	.author-box a {
+		justify-self: start;
+		color: var(--text);
+		text-underline-offset: 3px;
+	}
+
+	.post-handle {
+		margin-left: 6px;
+		text-transform: none;
+		letter-spacing: 0;
+		color: var(--text-dim);
+	}
+
 	.breadcrumbs ol {
 		display: flex;
 		flex-wrap: wrap;
@@ -287,13 +368,16 @@ const breadcrumbSchema = {
 
 	.post-layout {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 48px;
 	}
 
 	.post-main {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 64px;
 		width: 100%;
+		min-width: 0;
 		max-width: 760px;
 		margin-inline: auto;
 		padding: clamp(24px, 4vw, 56px);

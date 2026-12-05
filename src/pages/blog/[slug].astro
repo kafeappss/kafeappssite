@@ -2,9 +2,18 @@
 import type { GetStaticPaths } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BlogPost from '../../components/BlogPost.astro';
+import { countPlaceholders } from '../../scripts/placeholders';
 
 export const getStaticPaths = (async () => {
 	const posts = await getCollection('blog', ({ data }) => !data.draft);
+	// Trava de segurança: artigo com trecho [PREENCHER] não vai ao ar.
+	const pending = posts.filter((post) => countPlaceholders(post.body) > 0).map((post) => post.id);
+	if (pending.length > 0) {
+		throw new Error(
+			`Artigo marcado para publicar com trechos [PREENCHER] em aberto: ${pending.join(', ')}. ` +
+				'Preencha esses trechos ou volte o artigo para rascunho (draft: true).',
+		);
+	}
 	return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }) satisfies GetStaticPaths;
 

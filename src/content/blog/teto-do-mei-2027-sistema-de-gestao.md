@@ -54,6 +54,8 @@ Com o teto mais alto, o mesmo MEI pode faturar cerca de 36% a mais por ano. Isso
 5. **Estoque, se houver produto.** Baixa automática a cada venda e aviso de estoque mínimo.
 6. **Obrigações em dia.** Lembrete do DAS mensal e da declaração anual. Com empregados, também a folha e o eSocial.
 
+> **A planilha já não dá conta?** Conte como é a rotina do seu negócio e descubra se um sistema pronto resolve ou se vale construir o seu. [Faça o pré-orçamento](/orcamento).
+
 ## Sistema pronto ou sob medida?
 
 Para a maioria dos MEIs, um aplicativo de gestão pronto resolve bem: é barato, rápido de começar e cobre caixa, notas e estoque. Um sistema sob medida passa a fazer sentido quando o jeito de vender é o diferencial do negócio. Por exemplo: agendamentos com regras próprias, assinaturas e mensalidades, pedidos por WhatsApp integrados ao estoque, ou um negócio que já planeja virar microempresa e quer uma base que cresça junto.
@@ -63,6 +65,8 @@ A pergunta certa não é "qual sistema é o melhor", e sim "quanto tempo e dinhe
 ## Como a Kafé Apps ajuda pequenos negócios a crescer
 
 Na Kafé Apps, desenvolvemos [sistemas internos e automações](/servicos/sistemas-internos-e-automacao) e [aplicativos](/servicos/desenvolvimento-de-aplicativos) para negócios que cresceram além da planilha. Começamos entendendo a rotina, e se um sistema pronto resolver, dizemos isso. Quando o processo é o diferencial, construímos o que falta, integrado ao que você já usa.
+
+> **[PREENCHER: experiência da Kafé]** Um caso real de pequeno negócio que saiu da planilha para um sistema feito pela Kafé (por exemplo, o sistema de agendamento de quadras esportivas, sem nomear o cliente): o que ele controlava antes, o que construímos e o que mudou na rotina (tempo economizado, erros evitados, faturamento acompanhado).
 
 ## Perguntas frequentes
 

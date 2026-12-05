@@ -53,6 +53,8 @@ Três conclusões práticas saem desses números:
 - **Plano de contingência:** página de espera com comunicação clara, canal de atendimento reforçado e responsáveis definidos para cada tipo de problema.
 - **Revisão depois do pico:** registre o que deu errado e o que quase deu. É o material mais valioso para o próximo ano.
 
+> **Quer saber onde o seu e-commerce trava sob carga?** Um teste de carga com o caminho real do cliente mostra o gargalo antes que o cliente o encontre. [Conheça nosso trabalho com plataformas web](/servicos/plataformas-web-e-saas).
+
 ## Natal agora, Black Friday 2027 em seguida
 
 Dezembro é o segundo grande pico do varejo, e a revisão da Black Friday ainda está fresca. Use as próximas semanas para corrigir o que apareceu em novembro, sem grandes mudanças de última hora.
@@ -62,6 +64,8 @@ Para 2027, anote: a Black Friday cai em **26 de novembro de 2027**, e a Cyber Mo
 ## Como a Kafé Apps prepara sistemas para picos
 
 Na Kafé Apps, trabalhamos com [plataformas web e SaaS](/servicos/plataformas-web-e-saas) e [sistemas internos e integrações](/servicos/sistemas-internos-e-automacao) pensando no dia de maior movimento, não no dia médio. Começamos mapeando o caminho do pedido, da vitrine à nota fiscal, encontramos os pontos que travam sob carga e resolvemos com testes de carga, filas, cache e monitoramento.
+
+> **[PREENCHER: experiência da Kafé]** Já preparamos algum sistema para um pico de acesso (e-commerce, lançamento, evento, campanha)? Conte o que fizemos (teste de carga, filas, cache, monitoramento) e o que aconteceu no dia, com números se houver (pedidos por minuto, tempo de resposta, nenhuma queda). Se não houver caso, apague este bloco.
 
 ## Perguntas frequentes
 

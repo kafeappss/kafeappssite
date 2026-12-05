@@ -3,9 +3,11 @@
 # Para um novo artigo, copie este arquivo, renomeie sem o "_" usando a
 # palavra-chave principal (ex.: quanto-custa-um-saas.md) e preencha.
 # Enquanto "draft: true", o artigo só aparece na prévia (/blog/previa/nome).
+# Autor: 'Equipe Kafé Apps' (padrão) ou 'Gileade Bazilio' nos artigos mais pessoais.
 title: 'Palavra-chave principal: a promessa do artigo em até 60 caracteres'
 description: 'Resumo de 110 a 160 caracteres com a palavra-chave. Diga o que a pessoa vai aprender ou decidir depois de ler.'
 date: 2026-12-05
+author: 'Equipe Kafé Apps'
 tags: ['tema-principal', 'tema-secundario']
 draft: true
 ---
@@ -23,9 +25,13 @@ Responda logo na primeira frase do trecho e depois explique. Parágrafos curtos,
 1. **Primeiro item.** Uma ou duas frases.
 2. **Segundo item.** Uma ou duas frases.
 
+> **Chamada no meio do texto, ligada ao tema.** Uma frase sobre a dor de quem lê e um link para o próximo passo: [faça o pré-orçamento](/orcamento).
+
 ## Como a Kafé Apps faz isso
 
-Como o tema aparece no nosso trabalho (Metodologia 4Ds, serviços), com link para a página do serviço, por exemplo [MVP para startups](/servicos/mvp-para-startups).
+Primeiro o tema explicado de forma neutra (acima); aqui, a nossa voz: "Na Kafé Apps, ...". Como o tema aparece no nosso trabalho (Metodologia 4Ds, serviços), com link para a página do serviço, por exemplo [MVP para startups](/servicos/mvp-para-startups).
+
+> **[PREENCHER: experiência da Kafé]** Só fatos reais: um caso (com o nome do cliente só se ele autorizou), o que estava travando, o que fizemos e o resultado, com número e prazo quando houver. Ou uma lição em primeira pessoa ("o erro mais comum que vemos é..."). Enquanto houver uma marcação [PREENCHER], o artigo não pode ser publicado.
 
 ## Perguntas frequentes
 
@@ -40,3 +46,7 @@ Outra resposta curta e completa.
 ## Fechamento com o próximo passo
 
 Resumo em duas ou três frases e um convite leve: [converse com a Kafé Apps](/contato).
+
+## Fontes
+
+- Nome do site: [Título da página consultada](https://exemplo.com.br/pagina). Prefira fontes oficiais e confira cada número antes de publicar.

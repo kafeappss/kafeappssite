@@ -65,6 +65,8 @@ Pela [Resolução CD/ANPD nº 15/2024](https://www.gov.br/anpd/pt-br/assuntos/co
 
 Dados de saúde, biométricos e de crianças têm regras mais rígidas (artigos 11 e 14). E decisões tomadas só por algoritmo, como a aprovação de crédito, podem ser revistas a pedido do titular (artigo 20). Se o seu sistema usa IA para decidir, ele precisa explicar os critérios e permitir a revisão.
 
+> **Não sabe o que o seu sistema registra hoje?** Um diagnóstico mostra quais dessas sete capacidades já existem e o que falta. [Fale com a Kafé Apps](/contato).
+
 ## Por onde começar se o sistema é antigo
 
 Nem todo sistema precisa ser refeito. Um caminho prático:
@@ -78,6 +80,8 @@ Nem todo sistema precisa ser refeito. Um caminho prático:
 ## Como a Kafé Apps trata a LGPD nos projetos
 
 Na Kafé Apps, privacidade entra desde o Discovery da nossa Metodologia 4Ds: definimos quais dados o produto realmente precisa, quem acessa cada um e como eles saem do sistema quando não forem mais necessários. Em [sistemas internos e automação](/servicos/sistemas-internos-e-automacao) e em [plataformas web](/servicos/plataformas-web-e-saas), entregamos controle de acesso, histórico de operações e rotinas de retenção como parte do produto, não como remendo.
+
+> **[PREENCHER: experiência da Kafé]** Como a LGPD aparece nos nossos projetos na prática? Um exemplo real: um sistema em que implementamos controle de acesso por perfil, histórico de operações, exportação ou exclusão de dados a pedido do titular, e o que o cliente ganhou com isso. Ou uma lição: o erro de privacidade mais comum que vemos nos sistemas que chegam até nós.
 
 ## Perguntas frequentes
 

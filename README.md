@@ -140,6 +140,10 @@ A configuração do painel (campos, rótulos e dicas de cada campo) fica em `.pa
 
 **Prévia.** Cada rascunho ganha uma página de prévia com o visual final, em `/blog/previa/nome-do-arquivo`, e a lista de todos fica em `/blog/previa`. Em cima da prévia aparece a faixa "Rascunho" com os números de SEO (tamanho do título e do resumo, quantidade de palavras), em laranja quando estão fora do ideal. As prévias ficam fora do Google e do sitemap (`noindex` e `robots.txt`) e não aparecem em nenhum menu, mas quem tiver o link consegue abrir.
 
+**Trechos a preencher.** Nos rascunhos, o que só a equipe pode escrever (casos reais, números, opinião em primeira pessoa) vem marcado com `[PREENCHER: ...]`, com as perguntas que o trecho precisa responder. Troque a marcação pelo texto (ou apague o bloco, se não houver caso real). A prévia mostra quantas faltam, e o site **não publica** um artigo que ainda tenha uma marcação: o build para com um aviso dizendo qual artigo é.
+
+**Autor.** O padrão é **Equipe Kafé Apps**. Nos artigos mais pessoais, escolha **Gileade Bazilio**: o nome aparece com o @ e o link do perfil, e o Google recebe a autoria como pessoa. Os autores (nome, @, link, cargo e bio) ficam em `src/data/authors.ts`; com a bio preenchida, o artigo ganha o quadro "Sobre o autor" no fim.
+
 **Publicar.** Desmarque **Rascunho**, troque a **Data de publicação** para o dia e salve. O artigo sai da prévia e passa a morar em `/blog/nome-do-arquivo`.
 
 **Sem o painel.** Também dá para criar o arquivo `.md` direto em `src/content/blog/`. Use `src/content/blog/_modelo-de-post.md` como base: ele traz a estrutura que deixa o artigo pronto para SEO e para as IAs (resposta direta em negrito no começo, subtítulos em forma de pergunta, perguntas frequentes no fim e um convite para o próximo passo).

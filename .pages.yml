@@ -52,8 +52,11 @@ content:
           format: yyyy-MM-dd
       - name: author
         label: Autor
-        type: string
+        type: select
         default: Equipe Kafé Apps
+        description: 'Equipe Kafé Apps no padrão; Gileade Bazilio nos artigos mais pessoais. Novos autores entram em src/data/authors.ts.'
+        options:
+          values: ['Equipe Kafé Apps', 'Gileade Bazilio']
       - name: tags
         label: Tags
         type: string

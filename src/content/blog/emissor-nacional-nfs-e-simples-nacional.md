@@ -57,6 +57,8 @@ A NFS-e nacional também é a base para os novos tributos da reforma, o IBS e a 
 
 Ou seja: quem adaptou o sistema só para emitir pelo padrão nacional ainda tem uma segunda etapa pela frente. O ideal é fazer as duas adaptações no mesmo projeto, em vez de mexer na integração duas vezes em poucos meses.
 
+> **Sua empresa emite notas pelo ERP ou por um sistema próprio?** Integrações com APIs de governo e de pagamento fazem parte do nosso dia a dia. [Veja como trabalhamos com sistemas e automação](/servicos/sistemas-internos-e-automacao).
+
 ## Checklist para o seu sistema de notas
 
 - Sei por qual canal a empresa emite hoje: portal, aplicativo, ERP ou sistema próprio.
@@ -70,6 +72,8 @@ Ou seja: quem adaptou o sistema só para emitir pelo padrão nacional ainda tem 
 ## Como a Kafé Apps ajuda nessa adaptação
 
 Na Kafé Apps, integrar sistemas a APIs de governo e de pagamento faz parte do nosso dia a dia em [sistemas internos e automação](/servicos/sistemas-internos-e-automacao). Começamos pelo diagnóstico (de onde saem as notas, quanto se emite, onde estão os erros), testamos tudo em homologação e entregamos a integração com fila, reprocessamento e registro dos envios. Se fizer sentido, já deixamos o sistema preparado para o IBS e a CBS de 2027.
+
+> **[PREENCHER: experiência da Kafé]** Já integramos algum sistema a uma API de nota fiscal (prefeitura, Sefin Nacional ou NF-e)? Em 3 a 5 frases: que sistema era, o que deu mais trabalho (cadastro, certificado, rejeições), como resolvemos e o resultado. Sem o nome do cliente, se ele não autorizou. Se ainda não tivemos um caso assim, apague este bloco.
 
 ## Perguntas frequentes
 
