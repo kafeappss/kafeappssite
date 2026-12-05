@@ -20,6 +20,8 @@ const blog = defineCollection({
 		author: optional(z.string().default('Equipe Kafé Apps')),
 		tags: optional(z.array(z.string()).default([])),
 		draft: optional(z.boolean().default(false)),
+		/** Rascunho revisado: entra na fila e é publicado sozinho (ver scripts/publicar-proximo.mjs). */
+		approved: optional(z.boolean().default(false)),
 	}),
 });
 

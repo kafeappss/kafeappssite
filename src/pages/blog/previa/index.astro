@@ -4,8 +4,12 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import BlogCard from '../../../components/BlogCard.astro';
+import { formatDate } from '../../../scripts/format';
+import { PUBLISH_TIMES, publishQueue } from '../../../scripts/queue';
 
-const drafts = (await getCollection('blog', ({ data }) => data.draft)).sort(
+const all = await getCollection('blog');
+const queue = publishQueue(all);
+const drafts = all.filter(({ data }) => data.draft).sort(
 	(a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title),
 );
 ---
@@ -15,12 +19,34 @@ const drafts = (await getCollection('blog', ({ data }) => data.draft)).sort(
 		liquid="page"
 		eyebrow="Blog · Rascunhos"
 		title="Rascunhos <em>em revisão.</em>"
-		lead="Artigos que ainda não foram publicados. Abra cada um para ver como vai ficar no site. Para publicar, desmarque Rascunho no painel."
+		lead="Artigos que ainda não foram publicados. Abra cada um para ver como vai ficar no site. Depois de revisar, marque Aprovado para publicar no painel: o artigo entra na fila."
 		breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Rascunhos' }]}
 	/>
 
 	<section class="section drafts-section" data-liquid="rest">
 		<div class="container">
+			<div class="queue">
+				<h2>Fila de publicação</h2>
+				<p class="queue-lead">
+					Um artigo por horário ({PUBLISH_TIMES.join(', ')}, horário de Brasília), nesta ordem. A data de publicação de cada
+					um vale como "não antes de".
+				</p>
+				{
+					queue.length > 0 ? (
+						<ol class="queue-list">
+							{queue.map((post) => (
+								<li>
+									<a href={`/blog/previa/${post.id}`}>{post.data.title}</a>
+									<span> · não antes de {formatDate(post.data.date)}</span>
+								</li>
+							))}
+						</ol>
+					) : (
+						<p class="empty">Nenhum artigo aprovado na fila.</p>
+					)
+				}
+			</div>
+
 			<h2 class="visually-hidden">Rascunhos</h2>
 			{
 				drafts.length > 0 ? (
@@ -40,6 +66,30 @@ const drafts = (await getCollection('blog', ({ data }) => data.draft)).sort(
 <style>
 	.drafts-section {
 		padding-top: 0;
+	}
+
+	.queue {
+		margin-bottom: 40px;
+	}
+
+	.queue h2 {
+		font-size: 1.25rem;
+		margin-bottom: 8px;
+	}
+
+	.queue-lead {
+		color: var(--text-muted);
+		margin-bottom: 12px;
+	}
+
+	.queue-list {
+		display: grid;
+		gap: 6px;
+		padding-left: 1.4em;
+	}
+
+	.queue-list span {
+		color: var(--text-muted);
 	}
 
 	.posts-grid {

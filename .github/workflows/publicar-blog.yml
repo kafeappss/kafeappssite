@@ -1,0 +1,40 @@
+name: Publicar artigo da fila
+
+# Publica um artigo aprovado por horário: 8h, 13h e 19h em Brasília (UTC-3).
+# O GitHub pode atrasar alguns minutos os horários agendados.
+# Para publicar o próximo da fila agora: aba Actions > "Publicar artigo da fila" > Run workflow.
+on:
+  schedule:
+    - cron: '5 11 * * *'
+    - cron: '5 16 * * *'
+    - cron: '5 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-blog
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - id: fila
+        run: node scripts/publicar-proximo.mjs
+      # Só envia se o site continuar compilando com o artigo publicado.
+      - if: steps.fila.outputs.slug != ''
+        run: npm ci && npm run build
+      - if: steps.fila.outputs.slug != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog
+          git commit -m "Blog: publica ${{ steps.fila.outputs.slug }}"
+          git push

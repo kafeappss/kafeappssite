@@ -14,6 +14,7 @@ import { authorSchema, getAuthor } from '../data/authors';
 import { formatDate, readingTime } from '../scripts/format';
 import { extractFaq, hasDirectAnswer } from '../scripts/faq';
 import { countPlaceholders } from '../scripts/placeholders';
+import { PUBLISH_TIMES, publishQueue } from '../scripts/queue';
 
 interface Props {
 	post: CollectionEntry<'blog'>;
@@ -39,6 +40,16 @@ const { title, description } = post.data;
 const faq = extractFaq(post.body);
 const directAnswer = hasDirectAnswer(post.body);
 const pending = countPlaceholders(post.body);
+const queuePosition = preview ? publishQueue(await getCollection('blog')).findIndex((entry) => entry.id === post.id) + 1 : 0;
+const queueCheck = !post.data.approved
+	? { value: 'não aprovado', ok: false, hint: 'marque "Aprovado para publicar" no painel para entrar na fila' }
+	: queuePosition === 0
+		? { value: 'aprovado, mas parado', ok: false, hint: 'só entra na fila sem marcações [PREENCHER]' }
+		: {
+				value: `${queuePosition}º da fila`,
+				ok: true,
+				hint: `publica um por horário: ${PUBLISH_TIMES.join(', ')}; não antes de ${formatDate(post.data.date)}`,
+			};
 
 // Na prévia, números que ajudam a revisar o SEO antes de publicar.
 const checks = [
@@ -68,6 +79,7 @@ const checks = [
 		ok: pending === 0,
 		hint: 'marcações [PREENCHER]; precisa ser 0 para publicar',
 	},
+	{ label: 'Publicação automática', ...queueCheck },
 ];
 
 const articleSchema = {

@@ -2,6 +2,8 @@
 # Entre com a conta do GitHub, escolha o repositório kafeappssite e a branch do
 # site. Cada "Save" vira um commit e a Vercel publica sozinha em 1 ou 2 minutos.
 # Rascunhos (draft marcado) não aparecem no site: só na prévia, em /blog/previa.
+# Rascunho com "Aprovado para publicar" marcado entra na fila e é publicado
+# sozinho às 8h, 13h ou 19h (ver .github/workflows/publicar-blog.yml).
 
 media:
   input: public/uploads
@@ -18,7 +20,7 @@ content:
     create:
       label: Novo artigo
     view:
-      fields: [title, date, draft]
+      fields: [title, date, draft, approved]
       primary: title
       sort: [date, title]
       search: [title, description, tags]
@@ -66,7 +68,12 @@ content:
         label: Rascunho
         type: boolean
         default: true
-        description: 'Marcado: fica só na prévia (/blog/previa). Desmarque para publicar.'
+        description: 'Marcado: fica só na prévia (/blog/previa). Para publicar, use "Aprovado para publicar" abaixo (ou desmarque aqui para publicar na hora).'
+      - name: approved
+        label: Aprovado para publicar
+        type: boolean
+        default: false
+        description: 'Marque depois de revisar: o artigo entra na fila e é publicado sozinho no próximo horário (8h, 13h ou 19h), um por horário. Só entra sem marcações [PREENCHER], e a data de publicação vale como "não antes de".'
       - name: body
         label: Texto
         type: rich-text

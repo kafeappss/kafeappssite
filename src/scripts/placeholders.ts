@@ -1,12 +1,13 @@
 /**
- * Marcação dos rascunhos para o que só a equipe pode escrever: casos reais,
- * números, opiniões e a experiência da Kafé. Ex.:
+ * Marcação dos rascunhos para o que a equipe precisa escrever antes de publicar:
  *
- *   > **[PREENCHER: experiência da Kafé]** Conte um caso real...
+ *   [PREENCHER: ...]  trecho que só a equipe pode escrever (casos, números).
  *
- * A prévia conta quantas faltam, e o build recusa publicar (draft: false) um
- * artigo que ainda tenha alguma.
+ * A prévia conta quantas faltam, a fila de publicação pula o artigo e o build
+ * recusa publicar (draft: false) um artigo que ainda tenha alguma. A mesma
+ * lista está em scripts/publicar-proximo.mjs.
  */
-export const PLACEHOLDER = '[PREENCHER';
+export const MARKERS = ['[PREENCHER'];
 
-export const countPlaceholders = (body = '') => body.split(PLACEHOLDER).length - 1;
+export const countPlaceholders = (body = '') =>
+	MARKERS.reduce((total, marker) => total + body.split(marker).length - 1, 0);

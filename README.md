@@ -140,11 +140,20 @@ A configuração do painel (campos, rótulos e dicas de cada campo) fica em `.pa
 
 **Prévia.** Cada rascunho ganha uma página de prévia com o visual final, em `/blog/previa/nome-do-arquivo`, e a lista de todos fica em `/blog/previa`. Em cima da prévia aparece a faixa "Rascunho" com os números de SEO (tamanho do título e do resumo, quantidade de palavras), em laranja quando estão fora do ideal. As prévias ficam fora do Google e do sitemap (`noindex` e `robots.txt`) e não aparecem em nenhum menu, mas quem tiver o link consegue abrir.
 
-**Trechos a preencher.** Nos rascunhos, o que só a equipe pode escrever (casos reais, números, opinião em primeira pessoa) vem marcado com `[PREENCHER: ...]`, com as perguntas que o trecho precisa responder. Troque a marcação pelo texto (ou apague o bloco, se não houver caso real). A prévia mostra quantas faltam, e o site **não publica** um artigo que ainda tenha uma marcação: o build para com um aviso dizendo qual artigo é.
+**Trechos a preencher.** Quando um rascunho tem algo que só a equipe pode escrever (casos reais, números, opinião em primeira pessoa), o trecho vem marcado com `[PREENCHER: ...]`, com as perguntas que o trecho precisa responder. Troque a marcação pelo texto (ou apague o bloco, se não houver caso real). A prévia mostra quantas faltam, e o site **não publica** um artigo que ainda tenha uma marcação: o build para com um aviso dizendo qual artigo é.
 
 **Autor.** O padrão é **Equipe Kafé Apps**. Nos artigos mais pessoais, escolha **Gileade Bazilio**: o nome aparece com o @ e o link do perfil, e o Google recebe a autoria como pessoa. Os autores (nome, @, link, cargo e bio) ficam em `src/data/authors.ts`; com a bio preenchida, o artigo ganha o quadro "Sobre o autor" no fim.
 
-**Publicar.** Desmarque **Rascunho**, troque a **Data de publicação** para o dia e salve. O artigo sai da prévia e passa a morar em `/blog/nome-do-arquivo`.
+**Publicação automática (fila).** Depois de revisar a prévia, marque **Aprovado para publicar** e salve. O artigo entra na fila e um robô do GitHub publica **um artigo por horário, às 8h, 13h e 19h** (horário de Brasília), sozinho: ele desmarca Rascunho, troca a data de publicação para o dia, confere se o site continua compilando e salva. A Vercel coloca no ar em 1 ou 2 minutos.
+
+- A ordem da fila é a **Data de publicação** (a mais antiga sai primeiro). Ela vale como "não antes de": um artigo aprovado com data futura espera até esse dia.
+- Artigo com marcação `[PREENCHER]` não entra na fila, mesmo aprovado.
+- A fila e a posição de cada artigo aparecem em `/blog/previa` e na faixa da prévia.
+- Para publicar o próximo da fila na hora: no GitHub, aba **Actions** > **Publicar artigo da fila** > **Run workflow**.
+- O GitHub pode atrasar os horários agendados em alguns minutos, e desliga as tarefas agendadas de repositórios sem nenhuma atividade por 60 dias. Se isso acontecer, aparece um aviso na aba **Actions** com o botão para religar.
+- O robô fica em `.github/workflows/publicar-blog.yml` e `scripts/publicar-proximo.mjs` (teste local sem alterar nada: `node scripts/publicar-proximo.mjs --dry-run`).
+
+**Publicar na hora.** Desmarque **Rascunho**, troque a **Data de publicação** para o dia e salve. O artigo sai da prévia e passa a morar em `/blog/nome-do-arquivo`.
 
 **Sem o painel.** Também dá para criar o arquivo `.md` direto em `src/content/blog/`. Use `src/content/blog/_modelo-de-post.md` como base: ele traz a estrutura que deixa o artigo pronto para SEO e para as IAs (resposta direta em negrito no começo, subtítulos em forma de pergunta, perguntas frequentes no fim e um convite para o próximo passo).
 

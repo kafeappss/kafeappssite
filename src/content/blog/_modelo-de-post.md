@@ -3,6 +3,8 @@
 # Para um novo artigo, copie este arquivo, renomeie sem o "_" usando a
 # palavra-chave principal (ex.: quanto-custa-um-saas.md) e preencha.
 # Enquanto "draft: true", o artigo só aparece na prévia (/blog/previa/nome).
+# Depois de revisar, "approved: true" coloca o artigo na fila de publicação
+# automática (8h, 13h e 19h, um por horário; a data vale como "não antes de").
 # Autor: 'Equipe Kafé Apps' (padrão) ou 'Gileade Bazilio' nos artigos mais pessoais.
 title: 'Palavra-chave principal: a promessa do artigo em até 60 caracteres'
 description: 'Resumo de 110 a 160 caracteres com a palavra-chave. Diga o que a pessoa vai aprender ou decidir depois de ler.'
@@ -10,6 +12,7 @@ date: 2026-12-05
 author: 'Equipe Kafé Apps'
 tags: ['tema-principal', 'tema-secundario']
 draft: true
+approved: false
 ---
 
 Primeiro parágrafo: a dúvida real de quem pesquisou, com a palavra-chave nas primeiras frases. Fale com "você".
