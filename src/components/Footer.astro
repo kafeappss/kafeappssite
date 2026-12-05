@@ -4,6 +4,7 @@ import Wordmark from '../assets/brand/kafe-wordmark.svg';
 import Icon from './Icon.astro';
 import { site, whatsappLink } from '../data/site';
 import { services } from '../data/services';
+import { sectors } from '../data/sectors';
 import { hasCases } from '../scripts/cases';
 
 const year = new Date().getFullYear();
@@ -45,6 +46,19 @@ const socialIcons = {
 						services.map((service) => (
 							<li>
 								<a href={`/servicos/${service.slug}`}>{service.title}</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+
+			<nav class="footer-col" aria-label="Setores">
+				<h2 class="footer-title">Setores</h2>
+				<ul role="list">
+					{
+						sectors.map((sector) => (
+							<li>
+								<a href={`/setores/${sector.slug}`}>{sector.title}</a>
 							</li>
 						))
 					}
@@ -263,7 +277,13 @@ const socialIcons = {
 
 	@media (min-width: 768px) {
 		.footer-grid {
-			grid-template-columns: 1.6fr 1fr 1fr 1fr;
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+
+	@media (min-width: 1080px) {
+		.footer-grid {
+			grid-template-columns: 1.5fr repeat(4, 1fr);
 		}
 
 		.footer-brand {

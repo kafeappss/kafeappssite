@@ -7,6 +7,7 @@ import CtaSection from '../../components/CtaSection.astro';
 import Icon from '../../components/Icon.astro';
 import { services } from '../../data/services';
 import { engagementModels } from '../../data/method';
+import { sectors } from '../../data/sectors';
 ---
 
 <Base
@@ -31,6 +32,18 @@ import { engagementModels } from '../../data/method';
 			<div class="services-grid">
 				{services.map((service, index) => <ServiceCard service={service} index={index} />)}
 			</div>
+			<nav class="by-sector" aria-label="Soluções por setor" data-reveal>
+				<p class="label">Soluções por setor</p>
+				<ul role="list">
+					{
+						sectors.map((sector) => (
+							<li>
+								<a class="tag" href={`/setores/${sector.slug}`}>{sector.title}</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
 		</div>
 	</section>
 
@@ -119,6 +132,34 @@ import { engagementModels } from '../../data/method';
 
 	.models-link {
 		margin-top: 40px;
+	}
+
+	.by-sector {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 18px;
+		margin-top: 32px;
+	}
+
+	.by-sector .label {
+		font-size: var(--fs-xs);
+		color: var(--text-dim);
+	}
+
+	.by-sector ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.by-sector .tag {
+		color: var(--text);
+		transition: border-color 0.3s ease;
+	}
+
+	.by-sector .tag:hover {
+		border-color: var(--line-strong);
 	}
 
 	@media (min-width: 720px) {

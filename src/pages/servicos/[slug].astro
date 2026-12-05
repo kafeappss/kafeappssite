@@ -31,9 +31,19 @@ const serviceSchema = {
 	provider: { '@id': `${site.url}/#organizacao` },
 	areaServed: { '@type': 'Country', name: 'Brasil' },
 };
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: service.faq.map((item) => ({
+		'@type': 'Question',
+		name: item.q,
+		acceptedAnswer: { '@type': 'Answer', text: item.a },
+	})),
+};
 ---
 
-<Base title={service.seo.title} description={service.seo.description} schema={[serviceSchema]}>
+<Base title={service.seo.title} description={service.seo.description} schema={[serviceSchema, faqSchema]}>
 	<PageHero
 		liquid={service.shape}
 		rail="Início"

@@ -79,6 +79,7 @@ export type NavItem = { label: string; href: string };
 
 export const nav: NavItem[] = [
 	{ label: 'Serviços', href: '/servicos' },
+	{ label: 'Setores', href: '/setores' },
 	{ label: 'Método', href: '/metodo' },
 	{ label: 'Cases', href: '/cases' },
 	{ label: 'Sobre', href: '/sobre' },

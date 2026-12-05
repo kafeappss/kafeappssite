@@ -1,0 +1,152 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Icon from '../../components/Icon.astro';
+import { sectors } from '../../data/sectors';
+---
+
+<Base
+	title="Setores: software sob medida para cada operação"
+	description="Software sob medida para indústria, comércio e varejo, empresas de serviços, distribuição e logística, saúde e educação, integrado aos sistemas que você já usa."
+>
+	<PageHero
+		eyebrow="Setores"
+		title="Cada operação tem <em>o seu jeito de funcionar.</em>"
+		lead="Conhecemos os desafios de cada setor e construímos o que falta em volta dos sistemas que a sua empresa já usa. Escolha o seu e veja por onde costumamos começar."
+		breadcrumbs={[{ label: 'Setores' }]}
+	>
+		<div class="btn-row" data-reveal style="--delay: 0.3s">
+			<a class="btn" href="/contato">Falar sobre a minha empresa <Icon name="arrow" class="arrow" /></a>
+		</div>
+	</PageHero>
+
+	<section class="section sectors-section" data-liquid="rest">
+		<div class="container">
+			<h2 class="visually-hidden">Todos os setores</h2>
+			<div class="sectors-grid">
+				{
+					sectors.map((sector, index) => (
+						<a href={`/setores/${sector.slug}`} class="card sector-card" data-reveal style={`--delay: ${(index % 3) * 0.08}s`}>
+							<div class="sector-top">
+								<span class="sector-icon">
+									<Icon name={sector.icon} size={26} />
+								</span>
+								<span class="sector-num label">{String(index + 1).padStart(2, '0')}</span>
+							</div>
+							<h3 class="h3">{sector.title}</h3>
+							<p>{sector.short}</p>
+							<span class="sector-more">
+								Ver o setor <Icon name="arrow-up-right" size={18} />
+							</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest">
+		<div class="container not-listed">
+			<SectionHead
+				eyebrow="Não achou o seu setor?"
+				title="O método é o mesmo, <em>a operação é a sua.</em>"
+				lead="Agronegócio, construção, imobiliárias, finanças e outros mercados seguem a mesma lógica. O ponto de partida é sempre entender como a sua empresa funciona hoje e onde o tempo e o dinheiro estão escapando."
+			/>
+			<p data-reveal>
+				<a class="link-arrow" href="/metodo">Conheça a Metodologia 4Ds <Icon name="arrow" /></a>
+			</p>
+		</div>
+	</section>
+
+	<CtaSection />
+</Base>
+
+<style>
+	.sectors-section {
+		padding-top: 0;
+	}
+
+	.sectors-grid {
+		display: grid;
+		gap: 16px;
+	}
+
+	.sector-card {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		min-height: 100%;
+		padding: clamp(24px, 3vw, 36px);
+	}
+
+	.sector-card:hover {
+		border-color: var(--line-strong);
+		transform: translateY(-4px);
+	}
+
+	.sector-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 12px;
+	}
+
+	.sector-icon {
+		display: grid;
+		place-items: center;
+		width: 56px;
+		height: 56px;
+		border-radius: var(--radius-sm);
+		color: var(--text);
+		background: radial-gradient(circle at 30% 20%, rgb(var(--fg-rgb) / 0.12), rgb(var(--fg-rgb) / 0.03));
+		border: 1px solid rgb(var(--fg-rgb) / 0.12);
+	}
+
+	.sector-num {
+		font-size: var(--fs-xs);
+		color: var(--text-dim);
+	}
+
+	.sector-card p {
+		color: var(--text-muted);
+		font-size: var(--fs-small);
+	}
+
+	.sector-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: auto;
+		padding-top: 6px;
+		font-size: var(--fs-small);
+		font-weight: 500;
+		color: var(--text);
+	}
+
+	.sector-more :global(svg) {
+		transition: transform 0.5s var(--ease-out);
+	}
+
+	.sector-card:hover .sector-more :global(svg) {
+		transform: translate(3px, -3px);
+	}
+
+	.not-listed {
+		display: grid;
+		gap: 28px;
+	}
+
+	@media (min-width: 720px) {
+		.sectors-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 1080px) {
+		.sectors-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

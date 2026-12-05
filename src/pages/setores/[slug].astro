@@ -1,0 +1,473 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import MethodSteps from '../../components/MethodSteps.astro';
+import Faq from '../../components/Faq.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import CtaSection from '../../components/CtaSection.astro';
+import Icon from '../../components/Icon.astro';
+import { sectors, type Sector } from '../../data/sectors';
+import { services } from '../../data/services';
+import { site, whatsappLink } from '../../data/site';
+
+export const getStaticPaths = (() =>
+	sectors.map((sector) => ({ params: { slug: sector.slug }, props: { sector } }))) satisfies GetStaticPaths;
+
+interface Props {
+	sector: Sector;
+}
+
+const { sector } = Astro.props;
+const others = sectors.filter((item) => item.slug !== sector.slug);
+const serviceTitle = (slug: string) => services.find((service) => service.slug === slug)?.title ?? 'Serviços';
+
+// Só os artigos já publicados entram; os demais aparecem sozinhos quando forem ao ar.
+const published = await getCollection('blog', ({ data }) => !data.draft);
+const posts = sector.posts
+	.map((slug) => published.find((post) => post.id === slug))
+	.filter((post): post is (typeof published)[number] => Boolean(post))
+	.slice(0, 3);
+
+const url = new URL(`/setores/${sector.slug}`, site.url).href;
+const schema = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: `Software sob medida para ${sector.audience}`,
+		serviceType: 'Desenvolvimento de software sob medida',
+		description: sector.seo.description,
+		url,
+		provider: { '@id': `${site.url}/#organizacao` },
+		areaServed: { '@type': 'Country', name: 'Brasil' },
+		audience: { '@type': 'BusinessAudience', name: sector.title },
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: sector.faq.map((item) => ({
+			'@type': 'Question',
+			name: item.q,
+			acceptedAnswer: { '@type': 'Answer', text: item.a },
+		})),
+	},
+];
+---
+
+<Base title={sector.seo.title} description={sector.seo.description} schema={schema}>
+	<PageHero
+		eyebrow={sector.title}
+		title={sector.hero.title}
+		lead={sector.hero.lead}
+		breadcrumbs={[{ label: 'Setores', href: '/setores' }, { label: sector.title }]}
+	>
+		<div class="btn-row" data-reveal style="--delay: 0.3s">
+			<a class="btn" href={whatsappLink(`Olá! Vim pela página de software para ${sector.audience} do site da Kafé Apps e quero conversar sobre um projeto.`)} target="_blank" rel="noopener">
+				Conversar com a equipe <Icon name="arrow" class="arrow" />
+			</a>
+			<a class="btn btn-ghost" href={site.contact.briefUrl}>Fazer o pré-orçamento</a>
+		</div>
+	</PageHero>
+
+	<section class="section intro" data-liquid="rest" data-rail="Visão geral">
+		<div class="container intro-grid">
+			<h2 class="h2" data-split set:html={sector.intro.title} />
+			<div class="intro-body">
+				{sector.intro.paragraphs.map((paragraph) => <p data-reveal>{paragraph}</p>)}
+				<div class="for-who card" data-reveal>
+					<h3 class="label">Para quem é</h3>
+					<ul role="list">
+						{
+							sector.forWho.map((item) => (
+								<li>
+									<Icon name="check" size={18} />
+									{item}
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest" data-rail="Desafios">
+		<div class="container">
+			<SectionHead eyebrow="Desafios comuns" title="Onde a operação <em>costuma travar.</em>" />
+			<div class="challenges">
+				{
+					sector.challenges.map((item, index) => (
+						<article class="card challenge" data-reveal style={`--delay: ${index * 0.08}s`}>
+							<h3 class="h3">{item.title}</h3>
+							<p>{item.description}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="solucoes" data-liquid="rest" data-rail="Soluções">
+		<div class="container">
+			<SectionHead
+				eyebrow="O que construímos"
+				title={`Software sob medida <em>para ${sector.audience}.</em>`}
+				lead="Cada projeto começa pelo processo que mais pesa hoje e cresce em entregas curtas, integrado ao que você já usa."
+			/>
+			<ol role="list" class="solutions">
+				{
+					sector.solutions.map((item, index) => (
+						<li class="solution" data-reveal style={`--delay: ${(index % 3) * 0.08}s`}>
+							<span class="label">{String(index + 1).padStart(2, '0')}</span>
+							<h3>{item.title}</h3>
+							<p>{item.description}</p>
+							<a class="solution-link" href={`/servicos/${item.service}`}>
+								{serviceTitle(item.service)} <Icon name="arrow-up-right" size={16} />
+							</a>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest" data-rail="O que muda">
+		<div class="container context-layout">
+			<SectionHead
+				eyebrow="O que está mudando"
+				title="Datas e regras <em>que pedem atenção.</em>"
+				lead={`Mudanças de lei e de mercado que afetam os sistemas do setor. Atualizado em ${sector.context.updated}.`}
+			/>
+			<ol role="list" class="context">
+				{
+					sector.context.items.map((item) => (
+						<li class="context-item" data-reveal>
+							<span class="context-when">{item.when}</span>
+							<div>
+								<h3>{item.title}</h3>
+								<p>{item.description}</p>
+								<p class="context-source">
+									Fonte:{' '}
+									<a href={item.source.href} target="_blank" rel="noopener">
+										{item.source.label}
+									</a>
+								</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="cycle-0" data-rail="Método">
+		<div class="container">
+			<SectionHead
+				eyebrow="Como trabalhamos"
+				title="Metodologia 4Ds: <em>previsível do início ao fim.</em>"
+				lead="Quatro etapas claras, entregas curtas e você acompanhando tudo em tempo real."
+			/>
+			<MethodSteps liquid />
+		</div>
+	</section>
+
+	{
+		posts.length > 0 && (
+			<section class="section" data-liquid="rest" data-rail="Blog">
+				<div class="container">
+					<SectionHead eyebrow="Leia no blog" title="Guias para <em>decidir melhor.</em>" />
+					<div class="posts">
+						{posts.map((post, index) => (
+							<BlogCard post={post} index={index} />
+						))}
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="section" data-liquid="rest" data-rail="Dúvidas">
+		<div class="container faq-layout">
+			<SectionHead eyebrow="Perguntas frequentes" title={`Dúvidas sobre software <em>para ${sector.audience}.</em>`} />
+			<Faq items={sector.faq} />
+		</div>
+	</section>
+
+	<section class="section others" data-liquid="rest">
+		<div class="container">
+			<p class="eyebrow" data-reveal>Outros setores</p>
+			<ul role="list" class="others-list">
+				{
+					others.map((item) => (
+						<li data-reveal>
+							<a href={`/setores/${item.slug}`}>
+								<Icon name={item.icon} size={22} />
+								<span>{item.title}</span>
+								<Icon name="arrow-up-right" size={20} class="others-arrow" />
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<CtaSection
+		rail="Contato"
+		title="Vamos olhar a sua operação <em>juntos?</em>"
+		lead="Conte como a sua empresa funciona hoje e receba uma proposta clara, dividida por sprints, sem compromisso."
+	/>
+</Base>
+
+<style>
+	.intro {
+		padding-top: clamp(40px, 5vw, 80px);
+	}
+
+	.intro-grid {
+		display: grid;
+		gap: 40px;
+	}
+
+	.intro-body {
+		display: grid;
+		gap: 22px;
+		align-content: start;
+		color: var(--text-muted);
+		font-size: 1.1rem;
+	}
+
+	.for-who {
+		margin-top: 12px;
+		padding: clamp(24px, 3vw, 34px);
+	}
+
+	.for-who h3 {
+		margin-bottom: 18px;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--text);
+	}
+
+	.for-who ul {
+		display: grid;
+		gap: 14px;
+	}
+
+	.for-who li {
+		display: flex;
+		gap: 12px;
+		font-size: var(--fs-small);
+		color: var(--text);
+	}
+
+	.for-who li :global(svg) {
+		flex: none;
+		margin-top: 3px;
+		color: var(--accent);
+	}
+
+	.challenges,
+	.posts {
+		display: grid;
+		gap: 16px;
+	}
+
+	.challenge {
+		display: grid;
+		gap: 14px;
+		align-content: start;
+		padding: clamp(26px, 3vw, 38px);
+	}
+
+	.challenge p {
+		color: var(--text-muted);
+		font-size: var(--fs-small);
+	}
+
+	.solutions {
+		display: grid;
+		gap: 0 40px;
+	}
+
+	.solution {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 6px 18px;
+		padding: 28px 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.solution .label {
+		grid-row: span 3;
+		font-size: var(--fs-xs);
+		color: var(--accent);
+		padding-top: 4px;
+	}
+
+	.solution h3 {
+		font-size: 1.15rem;
+		font-weight: 550;
+		letter-spacing: -0.02em;
+	}
+
+	.solution p {
+		font-size: var(--fs-small);
+		color: var(--text-muted);
+	}
+
+	.solution-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		justify-self: start;
+		margin-top: 6px;
+		font-size: var(--fs-xs);
+		color: var(--text);
+		border-bottom: 1px solid var(--line);
+		padding-bottom: 2px;
+		transition: border-color 0.3s ease;
+	}
+
+	.solution-link:hover {
+		border-color: var(--text);
+	}
+
+	.context-layout,
+	.faq-layout {
+		display: grid;
+		gap: 0 64px;
+	}
+
+	.context {
+		display: grid;
+		border-top: 1px solid var(--line);
+	}
+
+	.context-item {
+		display: grid;
+		gap: 10px 28px;
+		padding: 28px 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.context-when {
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		color: var(--accent);
+	}
+
+	.context-item h3 {
+		font-size: 1.15rem;
+		font-weight: 550;
+		letter-spacing: -0.02em;
+		margin-bottom: 6px;
+	}
+
+	.context-item p {
+		font-size: var(--fs-small);
+		color: var(--text-muted);
+	}
+
+	.context-source {
+		margin-top: 10px;
+		font-size: var(--fs-xs) !important;
+	}
+
+	.context-source a {
+		color: var(--text);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-color: var(--line);
+	}
+
+	.context-source a:hover {
+		text-decoration-color: currentColor;
+	}
+
+	.others {
+		padding-top: 0;
+	}
+
+	.others-list {
+		display: grid;
+		margin-top: 28px;
+		border-top: 1px solid var(--line);
+	}
+
+	.others-list a {
+		font-family: var(--font-display);
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		padding: 24px 0;
+		border-bottom: 1px solid var(--line);
+		font-size: clamp(1.2rem, 1rem + 1vw, 1.75rem);
+		font-weight: 450;
+		letter-spacing: -0.03em;
+		color: var(--text-muted);
+		transition:
+			color 0.3s ease,
+			padding 0.5s var(--ease-out);
+	}
+
+	.others-list a :global(svg:first-child) {
+		color: var(--accent);
+		flex: none;
+	}
+
+	.others-list a :global(.others-arrow) {
+		margin-left: auto;
+		flex: none;
+		transition: transform 0.5s var(--ease-out);
+	}
+
+	.others-list a:hover {
+		color: var(--text);
+		padding-left: 12px;
+	}
+
+	.others-list a:hover :global(.others-arrow) {
+		transform: translate(4px, -4px);
+		color: var(--text);
+	}
+
+	@media (min-width: 720px) {
+		.challenges,
+		.solutions,
+		.posts {
+			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.context-item {
+			grid-template-columns: 9rem 1fr;
+		}
+	}
+
+	@media (min-width: 960px) {
+		.intro-grid {
+			grid-template-columns: 1fr 1fr;
+			gap: 64px;
+		}
+
+		.challenges {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		.solutions,
+		.posts {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.context-layout,
+		.faq-layout {
+			grid-template-columns: 0.9fr 1.1fr;
+		}
+	}
+</style>
