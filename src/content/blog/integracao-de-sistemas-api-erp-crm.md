@@ -79,7 +79,7 @@ Toda integração vai falhar em algum momento: o outro sistema sai do ar, a senh
 
 - **Loja virtual e ERP:** pedidos entram no ERP sozinhos, a nota sai do ERP e o estoque atualizado volta para a loja. É o ponto que mais sofre nos picos, como mostramos nas [lições da Black Friday 2026](/blog/black-friday-2026-licoes-para-o-seu-e-commerce).
 - **CRM e WhatsApp:** cada conversa fica no histórico do cliente no CRM, e o vendedor vê tudo num lugar só. Atenção às [mudanças da API do WhatsApp até 2027](/blog/whatsapp-api-2027-mensagens-de-marketing).
-- **Pix e financeiro:** o aviso de pagamento do banco dá baixa automática na conta a receber, sem conferência de extrato. Para mensalidades, veja o guia de [Pix Automático na cobrança recorrente](/blog/pix-automatico-cobranca-recorrente-whatsapp).
+- **Pix e financeiro:** o aviso de pagamento do banco dá baixa automática na conta a receber, sem conferência de extrato. Para mensalidades, veja o guia de [Pix Automático na cobrança recorrente](/blog/pix-automatico-cobranca-recorrente-whatsapp), e, para conciliar com dados de vários bancos, o de [Open Finance para empresas](/blog/open-finance-para-empresas).
 - **ERP e marketplaces:** preço e estoque saem de um lugar só para todos os canais de venda.
 
 ## Um plano em sete passos

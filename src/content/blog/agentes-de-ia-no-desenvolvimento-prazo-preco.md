@@ -104,7 +104,7 @@ Pode render mais escopo pelo mesmo investimento, mas não há evidência públic
 
 ### Por que a revisão humana continua necessária?
 
-Porque a IA erra com confiança, e quanto mais rápido o código é produzido, mais rápido os erros chegam à produção. Um engenheiro precisa revisar o que o agente produz, com atenção especial a regras de negócio, segurança e dados pessoais.
+Porque a IA erra com confiança, e quanto mais rápido o código é produzido, mais rápido os erros chegam à produção. Um engenheiro precisa revisar o que o agente produz, com atenção especial a regras de negócio, [segurança](/blog/seguranca-em-codigo-gerado-por-ia) e dados pessoais.
 
 ### O que devo exigir no contrato de um projeto feito com IA?
 

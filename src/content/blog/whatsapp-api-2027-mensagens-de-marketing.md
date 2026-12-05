@@ -71,7 +71,7 @@ A mudança de API não altera as regras básicas de uso do WhatsApp para empresa
 
 Na Kafé Apps, criamos chatbots e automações com [inteligência artificial](/servicos/inteligencia-artificial) e integramos o WhatsApp a CRMs, ERPs e sistemas próprios em projetos de [sistemas internos e automação](/servicos/sistemas-internos-e-automacao). Começamos pelo inventário dos templates e dos fluxos, separamos o que é marketing do que é atendimento e entregamos a integração com roteamento por categoria, registro de erros e monitoramento das entregas.
 
-Um exemplo: uma rede de clínicas de estética que atendemos confirmava as consultas pelo WhatsApp de cada unidade, com uma pessoa da recepção dedicada a isso. Integramos a API oficial ao sistema de agendamento: a confirmação sai automaticamente na véspera como mensagem de utilidade, a resposta do cliente atualiza a agenda e só os pedidos de remarcação vão para a recepção. As mensagens de campanha, como promoções e convites de retorno, ficaram separadas, com template de marketing e consentimento próprio, o que deixa a rede pronta para as mudanças de 2027.
+Um exemplo: uma rede de clínicas de estética que atendemos confirmava as consultas pelo WhatsApp de cada unidade, com uma pessoa da recepção dedicada a isso. Integramos a API oficial ao [sistema de agendamento](/blog/sistema-de-agendamento-online): a confirmação sai automaticamente na véspera como mensagem de utilidade, a resposta do cliente atualiza a agenda e só os pedidos de remarcação vão para a recepção. As mensagens de campanha, como promoções e convites de retorno, ficaram separadas, com template de marketing e consentimento próprio, o que deixa a rede pronta para as mudanças de 2027.
 
 ## Perguntas frequentes
 
