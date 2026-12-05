@@ -18,7 +18,9 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
-			filter: (page) => !page.includes('/404') && (hasCases || !page.includes('/cases')),
+			// A prévia dos rascunhos (/blog/previa) nunca entra no sitemap.
+			filter: (page) =>
+				!page.includes('/404') && !page.includes('/blog/previa') && (hasCases || !page.includes('/cases')),
 		}),
 	],
 });

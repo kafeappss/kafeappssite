@@ -1,0 +1,65 @@
+---
+/** Lista dos rascunhos do blog, para revisar antes de publicar (fora do Google). */
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import BlogCard from '../../../components/BlogCard.astro';
+
+const drafts = (await getCollection('blog', ({ data }) => data.draft)).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime() || a.data.title.localeCompare(b.data.title),
+);
+---
+
+<Base title="Rascunhos do blog" description="Prévia dos artigos que ainda não foram publicados." noindex>
+	<PageHero
+		liquid="page"
+		eyebrow="Blog · Rascunhos"
+		title="Rascunhos <em>em revisão.</em>"
+		lead="Artigos que ainda não foram publicados. Abra cada um para ver como vai ficar no site. Para publicar, desmarque Rascunho no painel."
+		breadcrumbs={[{ label: 'Blog', href: '/blog' }, { label: 'Rascunhos' }]}
+	/>
+
+	<section class="section drafts-section" data-liquid="rest">
+		<div class="container">
+			<h2 class="visually-hidden">Rascunhos</h2>
+			{
+				drafts.length > 0 ? (
+					<div class="posts-grid">
+						{drafts.map((post, index) => (
+							<BlogCard post={post} index={index} href={`/blog/previa/${post.id}`} />
+						))}
+					</div>
+				) : (
+					<p class="empty">Nenhum rascunho no momento. Tudo o que foi escrito já está publicado.</p>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.drafts-section {
+		padding-top: 0;
+	}
+
+	.posts-grid {
+		display: grid;
+		gap: 16px;
+	}
+
+	.empty {
+		color: var(--text-muted);
+	}
+
+	@media (min-width: 720px) {
+		.posts-grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 1080px) {
+		.posts-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+	}
+</style>

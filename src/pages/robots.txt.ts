@@ -4,6 +4,9 @@ export const GET: APIRoute = ({ site }) =>
 	new Response(
 		`User-agent: *
 Allow: /
+# Prévia dos rascunhos do blog: não é conteúdo publicado.
+Disallow: /blog/previa$
+Disallow: /blog/previa/
 
 # Índice de conteúdo para sistemas de IA: ${new URL('llms.txt', site).href}
 Sitemap: ${new URL('sitemap-index.xml', site).href}

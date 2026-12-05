@@ -65,8 +65,8 @@ npm run check    # verificação de tipos
 | Fundo de letras (cor das letras e da parte que acende) | `--ascii-ink` e `--ascii-glow` em `src/styles/global.css`; o desenho em `src/scripts/ascii.ts` |
 | Serviços (cards e páginas `/servicos/...`) | `src/data/services.ts` |
 | Método, formatos de trabalho, comparativo e perguntas frequentes | `src/data/method.ts` |
-| Artigos do blog | `src/content/blog/*.md` |
-| Cases | `src/content/cases/*.md` (use `_modelo-de-case.md` como base) |
+| Artigos do blog | painel em [app.pagescms.org](https://app.pagescms.org) ou `src/content/blog/*.md` (use `_modelo-de-post.md` como base); prévia dos rascunhos em `/blog/previa` |
+| Cases | painel em [app.pagescms.org](https://app.pagescms.org) ou `src/content/cases/*.md` (use `_modelo-de-case.md` como base) |
 | Cores (as do Linear), fontes e espaçamentos | `src/styles/global.css` (variáveis no topo) |
 | Divisões de cor entre as seções | classes `tone-band`, `tone-brand` e `tone-glass` em `src/styles/global.css`, aplicadas nas seções de `src/pages/index.astro` |
 | Logos das ferramentas (arcos da seção de IA) | lista em `technologies` (`src/data/site.ts`) e desenhos em `src/data/tech-logos.ts` |
@@ -125,18 +125,24 @@ O resultado mostra a faixa de investimento, o prazo, uma avaliação do investim
 2. Preencha com informações que o cliente autorizou divulgar. Imagens vão em `public/cases/`.
 3. O item "Cases" aparece automaticamente no menu e no rodapé.
 
-### Novo artigo no blog
+### Blog: painel, rascunhos e prévia
 
-Crie um arquivo `.md` em `src/content/blog/` com o cabeçalho:
+**Painel (Pages CMS).** Os artigos e os cases podem ser editados num painel, sem mexer em código:
 
-```md
----
-title: 'Título do artigo'
-description: 'Resumo de uma ou duas frases (aparece no Google e nos cards).'
-date: 2026-10-06
-tags: ['mvp', 'startups']
----
-```
+1. Entre em [app.pagescms.org](https://app.pagescms.org) com a conta do GitHub.
+2. Na primeira vez, instale o app do Pages CMS no GitHub e autorize o repositório `kafeappss/kafeappssite`.
+3. Abra o projeto na branch do site. Aparecem as listas **Blog** e **Cases**.
+4. Edite e clique em **Save**. Cada salvamento vira um commit, e a Vercel atualiza o site sozinha em 1 ou 2 minutos.
+
+A configuração do painel (campos, rótulos e dicas de cada campo) fica em `.pages.yml`. O painel é gratuito e em inglês. Imagens enviadas por ele vão para `public/uploads/`.
+
+**Rascunhos.** Todo artigo com **Rascunho** marcado (`draft: true`) fica fora do site: não aparece no blog, na home, no sitemap, no `llms.txt` nem na busca do mascotinho. Novos artigos criados no painel já nascem como rascunho.
+
+**Prévia.** Cada rascunho ganha uma página de prévia com o visual final, em `/blog/previa/nome-do-arquivo`, e a lista de todos fica em `/blog/previa`. Em cima da prévia aparece a faixa "Rascunho" com os números de SEO (tamanho do título e do resumo, quantidade de palavras), em laranja quando estão fora do ideal. As prévias ficam fora do Google e do sitemap (`noindex` e `robots.txt`) e não aparecem em nenhum menu, mas quem tiver o link consegue abrir.
+
+**Publicar.** Desmarque **Rascunho**, troque a **Data de publicação** para o dia e salve. O artigo sai da prévia e passa a morar em `/blog/nome-do-arquivo`.
+
+**Sem o painel.** Também dá para criar o arquivo `.md` direto em `src/content/blog/`. Use `src/content/blog/_modelo-de-post.md` como base: ele traz a estrutura que deixa o artigo pronto para SEO e para as IAs (resposta direta em negrito no começo, subtítulos em forma de pergunta, perguntas frequentes no fim e um convite para o próximo passo).
 
 ## Hospedagem
 

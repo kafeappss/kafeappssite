@@ -1,0 +1,24 @@
+---
+/**
+ * Prévia de um rascunho (draft: true), com o mesmo visual do artigo publicado.
+ * Não aparece em menus nem no sitemap e fica fora do Google (noindex e
+ * robots.txt). Quem tiver o link consegue abrir. Ao publicar o artigo, a prévia
+ * deixa de existir e ele passa a morar em /blog/nome.
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BlogPost from '../../../components/BlogPost.astro';
+
+export const getStaticPaths = (async () => {
+	const drafts = await getCollection('blog', ({ data }) => data.draft);
+	return drafts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPost post={post} preview />
