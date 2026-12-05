@@ -1,9 +1,10 @@
 ---
 title: 'LGPD e multas da ANPD: o que o seu sistema precisa ter'
 description: 'A ANPD encerrou a consulta que revisa as regras das multas da LGPD. Veja como as sanções funcionam hoje e o que o sistema da sua empresa precisa ter.'
-date: 2026-12-05
+date: 2026-12-06
 tags: ['lgpd', 'segurança da informação', 'anpd', 'desenvolvimento de software']
 draft: true
+approved: true
 ---
 
 A Agência Nacional de Proteção de Dados (ANPD) está revendo a forma de calcular as multas da LGPD. A consulta pública sobre o tema terminou em 30 de novembro de 2026, e a nova regra ainda vai ser publicada. Enquanto isso, uma coisa não muda: na hora de definir uma sanção, pesa muito o que a empresa consegue mostrar que fazia para proteger os dados. E boa parte disso mora no sistema.

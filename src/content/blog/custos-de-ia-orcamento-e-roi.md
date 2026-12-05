@@ -1,10 +1,11 @@
 ---
 title: 'Custos de IA: como controlar a conta e provar o retorno'
 description: 'Como a conta de uma IA no seu sistema se forma, cinco formas de baixá-la, por que alerta não é limite e como calcular o retorno pelo custo por resultado.'
-date: 2026-12-05
+date: 2026-12-15
 author: 'Equipe Kafé Apps'
 tags: ['inteligência artificial', 'custos', 'roi', 'gestão']
 draft: true
+approved: true
 ---
 
 O piloto de IA funcionou, a equipe gostou e a funcionalidade foi para produção. No fim do mês, chega uma fatura três vezes maior do que a prevista, e ninguém consegue dizer qual parte do sistema gastou o quê. É uma história comum, e quase sempre evitável. O custo de uma IA dentro do sistema não é o do projeto que a construiu: é a conta mensal de uso, que cresce com cada cliente, cada pergunta e cada documento.

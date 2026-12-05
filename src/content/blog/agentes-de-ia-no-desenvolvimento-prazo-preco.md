@@ -1,10 +1,11 @@
 ---
 title: 'Agentes de IA no desenvolvimento: prazo, preço e homologação'
 description: 'Agentes de IA aceleram o código, mas o prazo não cai na mesma proporção. O que os dados mostram e o que muda no prazo, no preço e no contrato de quem contrata.'
-date: 2026-12-05
+date: 2026-12-11
 author: 'Gileade Bazilio'
 tags: ['ia', 'agentes de ia', 'desenvolvimento', 'contratação de software']
 draft: true
+approved: true
 ---
 
 Nos últimos meses, a pergunta mudou de tom nas conversas com clientes. Antes era "vocês usam IA?". Agora é "se a IA escreve o código, por que o projeto não fica pronto na metade do tempo e pela metade do preço?". É uma pergunta justa, e a resposta curta é que o código nunca foi a única parte do caminho.

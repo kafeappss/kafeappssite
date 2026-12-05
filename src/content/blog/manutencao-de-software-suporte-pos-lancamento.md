@@ -1,10 +1,11 @@
 ---
 title: 'Manutenção de software: o que o suporte precisa cobrir'
 description: 'O que a manutenção de software e o suporte pós-lançamento devem cobrir: tipos de manutenção, SLA, o que fica de fora, modelos de contrato e as regras das lojas.'
-date: 2026-12-05
+date: 2026-12-13
 author: 'Equipe Kafé Apps'
 tags: ['manutenção de software', 'suporte', 'aplicativos', 'software sob medida']
 draft: true
+approved: true
 ---
 
 O sistema foi entregue, a equipe começou a usar e o aplicativo está nas lojas. É tentador encarar isso como o fim do projeto. Mas software não fica pronto para sempre: o Android e o iOS mudam todo ano, as bibliotecas recebem correções de segurança, as APIs de parceiros trocam de versão e a própria empresa muda a forma de trabalhar. Sem manutenção, um sistema que funcionava bem começa a falhar sem que ninguém tenha mexido nele, até virar um [sistema legado](/blog/sistema-legado-modernizar-ou-refazer) que ninguém quer tocar.

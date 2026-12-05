@@ -1,9 +1,10 @@
 ---
 title: 'Teto do MEI em 2027: R$ 110 mil e o sistema para crescer'
 description: 'A LC 238/2026 sobe o teto do MEI para R$ 110 mil em 2027 e permite dois funcionários. Veja o que muda e o que o seu sistema de gestão precisa controlar.'
-date: 2026-12-05
+date: 2026-12-07
 tags: ['mei', 'pequenas empresas', 'sistema de gestão', 'gestão financeira']
 draft: true
+approved: true
 ---
 
 Se você é MEI e vinha de olho no limite de faturamento, 2027 traz uma boa notícia: o teto vai subir. Mas crescer dentro do MEI também significa vender mais, emitir mais notas, controlar mais dinheiro e, talvez, contratar mais uma pessoa. É aí que a planilha começa a apertar.

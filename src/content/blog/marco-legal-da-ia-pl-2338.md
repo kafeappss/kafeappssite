@@ -1,10 +1,11 @@
 ---
 title: 'Marco legal da IA (PL 2338): como a sua empresa se prepara'
 description: 'O PL 2338 ainda não é lei. Onde ele está em dezembro de 2026, o que o texto propõe, o que já vale pela LGPD e pelo CDC e como a empresa se prepara.'
-date: 2026-12-05
+date: 2026-12-10
 author: 'Equipe Kafé Apps'
 tags: ['inteligência artificial', 'regulação', 'lgpd', 'governança']
 draft: true
+approved: true
 ---
 
 Basta pesquisar "marco legal da IA" para encontrar textos dizendo que a lei foi aprovada, que as multas já valem ou que tudo começa em 2027. Não é bem assim. O Projeto de Lei 2338/2023 foi aprovado no Senado e está parado na Câmara, aguardando o parecer do relator. Mesmo assim, faz sentido se preparar, porque parte do que ele propõe já é exigida por leis que estão em vigor.

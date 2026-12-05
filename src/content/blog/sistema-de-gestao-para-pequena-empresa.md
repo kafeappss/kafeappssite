@@ -1,10 +1,11 @@
 ---
 title: 'Sistema de gestão para pequena empresa: o que é essencial'
 description: 'Os módulos que um sistema de gestão para pequena empresa precisa ter, o que pode esperar, como escolher com uma demonstração real e os erros da implantação.'
-date: 2026-12-05
+date: 2026-12-12
 author: 'Equipe Kafé Apps'
 tags: ['sistema de gestão', 'pequenas empresas', 'erp', 'transformação digital']
 draft: true
+approved: true
 ---
 
 Quem pesquisa um sistema de gestão para a pequena empresa encontra listas com dezenas de módulos: estoque, produção, CRM, BI, folha, contabilidade, comissões, multiempresa. A tentação é contratar o pacote mais completo "para não precisar trocar depois". O resultado costuma ser o oposto: um sistema caro, que ninguém usa direito, convivendo com a velha planilha.

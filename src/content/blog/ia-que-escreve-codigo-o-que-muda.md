@@ -1,10 +1,11 @@
 ---
 title: 'IA que escreve código: o que muda para quem contrata'
 description: 'Amazon Ergo e Vercel Board mostram que escrever código ficou barato e trocável. Quem contrata deve cuidar de especificação, revisão, dados e portabilidade.'
-date: 2026-12-05
+date: 2026-12-09
 author: 'Equipe Kafé Apps'
 tags: ['inteligência artificial', 'desenvolvimento de software', 'contratação', 'agentes de ia']
 draft: true
+approved: true
 ---
 
 Em menos de duas semanas, dois lançamentos mostraram para onde o desenvolvimento de software está indo. Em 18 de novembro de 2026, a Vercel lançou o Board, um quadro onde pessoas e agentes de IA dividem tarefas. Em 1º de dezembro, a Amazon lançou o Ergo, um modelo de IA para programação com pesos abertos, que qualquer empresa pode baixar e rodar. Para quem contrata software, a notícia não é técnica: é que escrever código está virando um insumo barato e trocável.

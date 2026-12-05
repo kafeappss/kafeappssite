@@ -1,9 +1,10 @@
 ---
 title: 'WhatsApp API em 2027: o que muda para chatbots e marketing'
 description: 'A Cloud API do WhatsApp para de enviar marketing em 13/10/2027. Veja o que muda para chatbots, CRMs e campanhas, quem precisa migrar e como fazer.'
-date: 2026-12-05
+date: 2026-12-07
 tags: ['whatsapp', 'chatbots', 'integração de sistemas', 'marketing digital']
 draft: true
+approved: true
 ---
 
 Se a sua empresa envia mensagens pelo WhatsApp de forma automática, seja por um chatbot, por um CRM ou por um sistema próprio, existe uma data para anotar. A Meta anunciou que a Cloud API, a forma mais usada de integrar sistemas ao WhatsApp, vai deixar de enviar mensagens de marketing. Atendimento e avisos continuam iguais. Promoções e campanhas, não.

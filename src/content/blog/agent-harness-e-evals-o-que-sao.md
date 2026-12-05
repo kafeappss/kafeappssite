@@ -1,10 +1,11 @@
 ---
 title: 'Agent harness e evals: o que exigir de um agente de IA'
 description: 'Harness e evals explicados sem jargão para quem vai contratar um agente de IA de atendimento ou de rotina: o que são, um exemplo completo e um checklist.'
-date: 2026-12-05
+date: 2026-12-15
 author: 'Equipe Kafé Apps'
 tags: ['agentes de ia', 'inteligência artificial', 'atendimento', 'contratação']
 draft: true
+approved: true
 ---
 
 Quem vai contratar um agente de IA para atender clientes, fazer triagem de pedidos ou cuidar de tarefas de rotina começa a ouvir duas palavras em inglês nas propostas: harness e evals. Elas não são detalhe técnico. São justamente as partes que decidem se o agente vai trabalhar bem no seu negócio ou se vai dar desconto que ninguém autorizou.

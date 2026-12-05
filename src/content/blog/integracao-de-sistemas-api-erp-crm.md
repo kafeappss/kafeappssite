@@ -1,10 +1,11 @@
 ---
 title: 'Integração de sistemas via API: ERP, CRM, Pix e WhatsApp'
 description: 'Como integrar ERP, CRM, Pix e WhatsApp por API sem criar caos: dono de cada dado, falhas e novas tentativas, duplicidade, segurança e um plano em sete passos.'
-date: 2026-12-05
+date: 2026-12-11
 author: 'Equipe Kafé Apps'
 tags: ['integração de sistemas', 'api', 'erp', 'automação']
 draft: true
+approved: true
 ---
 
 O pedido entra pela loja virtual, alguém digita no ERP. O cliente fecha pelo WhatsApp, alguém copia para o CRM. O Pix cai na conta, alguém confere o extrato e dá baixa na planilha. Cada ferramenta funciona bem sozinha, mas entre elas existe uma pessoa fazendo o papel de integração, com atraso, erro de digitação e retrabalho.

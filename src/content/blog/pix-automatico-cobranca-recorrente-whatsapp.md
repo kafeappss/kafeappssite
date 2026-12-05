@@ -1,10 +1,11 @@
 ---
 title: 'Pix Automático na cobrança recorrente: guia para empresas'
 description: 'Como cobrar mensalidades e assinaturas pelo Pix Automático sem planilha e avisar o cliente no WhatsApp. As regras do Banco Central e o que o sistema precisa.'
-date: 2026-12-05
+date: 2026-12-09
 author: 'Equipe Kafé Apps'
 tags: ['pix automático', 'cobrança recorrente', 'whatsapp', 'integração de sistemas']
 draft: true
+approved: true
 ---
 
 Escola, academia, clínica, condomínio, software por assinatura: todo negócio que cobra todo mês conhece a rotina. Gerar a cobrança, mandar o lembrete, conferir quem pagou, correr atrás de quem atrasou. Boleto exige que o cliente lembre de pagar, cartão de crédito nem todo mundo tem ou quer usar, e o débito automático depende de convênio com cada banco. O Pix Automático chegou para ocupar esse espaço.

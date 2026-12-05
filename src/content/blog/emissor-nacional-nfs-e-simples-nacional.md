@@ -1,9 +1,10 @@
 ---
 title: 'Emissor Nacional da NFS-e no Simples: o que muda no seu ERP'
 description: 'Desde 1º de novembro de 2026, ME e EPP do Simples emitem NFS-e pelo Emissor Nacional. Veja o que muda no seu sistema, na integração com o ERP e em 2027.'
-date: 2026-12-05
+date: 2026-12-06
 tags: ['nfs-e', 'simples nacional', 'reforma tributária', 'erp', 'integração de sistemas']
 draft: true
+approved: true
 ---
 
 Se a sua empresa é do Simples Nacional e presta serviços, a forma de emitir nota fiscal mudou. A NFS-e deixou de sair do sistema de cada prefeitura e passou a ser emitida no padrão nacional. Para quem emite poucas notas, a mudança pode ser só um novo site. Para quem emite pelo ERP ou por um sistema próprio, é preciso olhar a integração com cuidado.

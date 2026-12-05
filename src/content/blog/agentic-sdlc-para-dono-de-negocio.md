@@ -1,10 +1,11 @@
 ---
 title: 'Agentic SDLC explicado para quem é dono do negócio'
 description: 'Siga um pedido do dono do negócio até a produção num ciclo com agentes de IA: quem faz o quê, quem aprova cada etapa e o que nunca fica só com o agente.'
-date: 2026-12-05
+date: 2026-12-15
 author: 'Equipe Kafé Apps'
 tags: ['agentes de ia', 'desenvolvimento de software', 'inteligência artificial', 'processo']
 draft: true
+approved: true
 ---
 
 "Agentic SDLC" virou expressão comum em propostas de software. SDLC é a sigla em inglês para ciclo de vida do desenvolvimento de software, e "agentic" quer dizer que parte do trabalho é feita por agentes de IA, que executam tarefas inteiras em vez de só sugerir linhas de código. Para quem é dono do negócio, a pergunta prática é outra: quando eu peço uma mudança no sistema, quem faz o quê, e quem aprova?

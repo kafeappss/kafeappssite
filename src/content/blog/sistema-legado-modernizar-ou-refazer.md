@@ -1,10 +1,11 @@
 ---
 title: 'Sistema legado: modernizar aos poucos ou refazer do zero?'
 description: 'Quando modernizar um sistema legado aos poucos e quando refazer do zero: sinais, caminhos possíveis, os riscos da troca em bloco e um plano por etapas.'
-date: 2026-12-05
+date: 2026-12-14
 author: 'Equipe Kafé Apps'
 tags: ['sistema legado', 'modernização de sistemas', 'software sob medida', 'integração de sistemas']
 draft: true
+approved: true
 ---
 
 Todo sistema antigo chega a um ponto em que a conversa aparece na reunião: "e se a gente fizesse tudo de novo, do jeito certo?". A ideia é sedutora. Um sistema novo, moderno, sem as gambiarras de dez anos. Mas refazer do zero é também o caminho com mais chance de estourar prazo e orçamento, e de perder regras de negócio que só existem dentro do código antigo.

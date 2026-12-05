@@ -1,10 +1,11 @@
 ---
 title: 'Sistema de agendamento online: como funciona e quanto custa'
 description: 'Como funciona um sistema de agendamento online, o que reduz as faltas, sinal por Pix, lembretes no WhatsApp, regras das lojas de apps e como calcular o custo.'
-date: 2026-12-05
+date: 2026-12-11
 author: 'Equipe Kafé Apps'
 tags: ['agendamento', 'sistema sob medida', 'pix', 'whatsapp']
 draft: true
+approved: true
 ---
 
 Clínicas, oficinas, salões, quadras esportivas, escolas de música: muitos negócios vivem da agenda. E quase todos já passaram pela mesma cena: o horário marcado por mensagem que ninguém anotou, o cliente que não apareceu, a quadra reservada duas vezes. Um sistema de agendamento online resolve parte disso. A outra parte depende de entender que agenda não é só um calendário.

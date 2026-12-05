@@ -1,10 +1,11 @@
 ---
 title: 'LGPD no desenvolvimento de software: privacidade por etapa'
 description: 'Como aplicar a LGPD em cada etapa do desenvolvimento: quem decide e quem executa, dados de teste, SDKs, uso de IA e as declarações da Apple e do Google.'
-date: 2026-12-05
+date: 2026-12-13
 author: 'Equipe Kafé Apps'
 tags: ['lgpd', 'privacidade', 'desenvolvimento de software', 'aplicativos']
 draft: true
+approved: true
 ---
 
 "A gente vê a LGPD no final, antes de publicar." Essa frase costuma custar caro. Quando a privacidade fica para o fim, ela vira remendo: um aviso de cookies colado na tela, uma política de privacidade copiada de outro site e um sistema que guarda dados que ninguém sabe para que servem. A própria lei pede o contrário: que a proteção dos dados seja pensada desde a concepção do produto.

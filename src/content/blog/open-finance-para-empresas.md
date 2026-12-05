@@ -1,10 +1,11 @@
 ---
 title: 'Open Finance para empresas: o que dá para construir'
 description: 'Quem pode usar as APIs do Open Finance, o que a Resolução Conjunta 21 mudou, o que dá para construir com dados e pagamentos e como desenhar o produto.'
-date: 2026-12-05
+date: 2026-12-10
 author: 'Equipe Kafé Apps'
 tags: ['open finance', 'pix', 'pagamentos', 'integração']
 draft: true
+approved: true
 ---
 
 Em novembro de 2026, o governo divulgou que [novas regras reforçam a segurança e ampliam o uso do Open Finance por empresas](https://www.gov.br/fazenda/pt-br/composicao/orgaos/orgaos-colegiados/crsfn/acesso-a-informacao/noticias/2026/novas-regras-reforcam-seguranca-e-ampliam-uso-do-open-finance-por-clientes-pessoas-juridicas). Logo depois, vieram as manchetes sobre transferências automáticas entre bancos. Para quem tem um sistema de gestão, um e-commerce ou um SaaS, a pergunta prática quase nunca é respondida: a minha empresa pode chamar essas APIs? E, se não pode, o que dá para construir?

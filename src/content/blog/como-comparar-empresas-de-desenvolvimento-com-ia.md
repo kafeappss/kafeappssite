@@ -1,10 +1,11 @@
 ---
 title: 'Como comparar empresas de desenvolvimento de software com IA'
 description: 'Um método para comparar empresas de desenvolvimento com IA lado a lado: mesmo briefing, scorecard com pesos, registros públicos e um piloto curto.'
-date: 2026-12-05
+date: 2026-12-17
 author: 'Gileade Bazilio'
 tags: ['contratação', 'software house', 'inteligência artificial', 'desenvolvimento de software']
 draft: true
+approved: true
 ---
 
 Antes de tudo, um aviso: sou sócio de uma das empresas que você pode estar comparando. Por isso, este texto não tem ranking nem a Kafé Apps em primeiro lugar. Listas de "as melhores empresas" escritas por uma das empresas listadas, que quase sempre aparece no topo, podem até ajudar a montar a lista inicial, mas não substituem a sua avaliação. O que proponho aqui é o método que eu usaria se estivesse do outro lado da mesa.

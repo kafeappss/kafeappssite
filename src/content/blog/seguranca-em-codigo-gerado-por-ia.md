@@ -1,10 +1,11 @@
 ---
 title: 'Código gerado por IA é seguro? O que exigir do fornecedor'
 description: 'Os riscos do código gerado por IA, o que os estudos mostram e as evidências que você pode exigir da software house a cada entrega, sem ler uma linha.'
-date: 2026-12-05
+date: 2026-12-14
 author: 'Equipe Kafé Apps'
 tags: ['segurança da informação', 'inteligência artificial', 'desenvolvimento de software', 'contratação']
 draft: true
+approved: true
 ---
 
 Hoje, boa parte do código de qualquer projeto passa por uma ferramenta de IA. Para quem contrata, a pergunta é inevitável: esse código é seguro? A resposta honesta é que depende menos de quem escreveu, pessoa ou máquina, e mais do que acontece com o código antes de ele chegar ao seu sistema. E isso dá para cobrar, mesmo sem saber programar.

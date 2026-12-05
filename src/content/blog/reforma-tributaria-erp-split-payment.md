@@ -1,9 +1,10 @@
 ---
 title: 'Reforma tributária no ERP: CBS, IBS e split payment'
 description: 'Em 2027 a CBS começa a ser cobrada e o split payment entra em testes. Veja o que o ERP da sua empresa precisa mudar na reforma tributária, e quando.'
-date: 2026-12-05
+date: 2026-12-07
 tags: ['reforma tributária', 'erp', 'split payment', 'integração de sistemas']
 draft: true
+approved: true
 ---
 
 A reforma tributária saiu do papel e entrou nos sistemas. Em 2026, as notas fiscais ganharam campos novos para o IBS e a CBS. Em 2027, a CBS passa a ser cobrada de verdade e o PIS e a Cofins deixam de existir. E, no meio disso, o split payment promete mudar a forma como o dinheiro das vendas chega à conta da empresa. Para quem tem um ERP antigo ou um sistema feito sob medida, a pergunta é: o que precisa mudar, e até quando?

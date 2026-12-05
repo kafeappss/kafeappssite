@@ -1,10 +1,11 @@
 ---
 title: 'Como criar um SaaS: do MVP à cobrança recorrente'
 description: 'Como criar um SaaS passo a passo: validar, montar o MVP, separar os dados de cada cliente, cobrar assinatura no Brasil, regras das lojas e as métricas certas.'
-date: 2026-12-05
+date: 2026-12-13
 author: 'Equipe Kafé Apps'
 tags: ['saas', 'mvp', 'cobrança recorrente', 'plataformas web']
 draft: true
+approved: true
 ---
 
 Um software que várias empresas usam e pagam todo mês: é o sonho de muita gente que já tem um sistema interno que funciona, ou que conhece de perto uma dor do próprio setor. A diferença entre esse sonho e um SaaS de verdade está menos no código e mais no que vem em volta: quem paga, como paga, como os dados de cada cliente ficam separados e como saber se o negócio está crescendo.
