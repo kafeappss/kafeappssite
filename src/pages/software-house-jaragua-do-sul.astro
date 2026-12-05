@@ -1,0 +1,437 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import MethodSteps from '../components/MethodSteps.astro';
+import Faq from '../components/Faq.astro';
+import CtaSection from '../components/CtaSection.astro';
+import Icon from '../components/Icon.astro';
+import { sectors } from '../data/sectors';
+import { site, whatsappLink } from '../data/site';
+
+/**
+ * Página local. Números da cidade conferidos em 05/12/2026 nas fontes listadas
+ * em `sources`; revise quando o IBGE, o MDIC ou a FIESC publicarem dados novos.
+ */
+const title = 'Software house em Jaraguá do Sul (SC)';
+const description =
+	'Software house de Jaraguá do Sul (SC): aplicativos, sistemas, integrações com o ERP e IA sob medida para indústrias e empresas do Vale do Itapocu e do Brasil.';
+
+const stats = [
+	{ value: '203 mil', label: 'habitantes estimados em 2026, segundo o IBGE' },
+	{ value: '42%', label: 'das pessoas ocupadas estavam na indústria de transformação em 2024 (IBGE)' },
+	{ value: '1,6 mil', label: 'indústrias, o segundo maior polo industrial do Norte catarinense (FIESC)' },
+	{ value: 'US$ 976 mi', label: 'em exportações em 2025, segundo o MDIC' },
+];
+
+const valleyCities = ['Barra Velha', 'Corupá', 'Guaramirim', 'Massaranduba', 'São João do Itaperiú', 'Schroeder'];
+const nearbyCities = ['Joinville', 'Blumenau', 'Pomerode', 'São Bento do Sul'];
+
+const reasons = [
+	{
+		title: 'Discovery onde o processo acontece',
+		description:
+			'Para empresas de Jaraguá do Sul e região, o Discovery pode incluir visitas: acompanhamos a operação no local, conversamos com quem vai usar o sistema e testamos protótipos com a equipe.',
+	},
+	{
+		title: 'Perto quando faz diferença',
+		description:
+			'Encontros presenciais nos momentos que pedem, como o início do projeto e a implantação, e acompanhamento em tempo real no resto do tempo, sprint a sprint.',
+	},
+	{
+		title: 'Repertório de todo o Brasil',
+		description:
+			'Atendemos empresas de vários estados, como G4 Educação, V4 Company e Grupo BMG, e levamos esse repertório para cada projeto.',
+	},
+	{
+		title: 'Engenharia acelerada por IA',
+		description:
+			'Engenheiros com agentes de IA para ganhar velocidade, com revisão humana em cada entrega e o código no nome da sua empresa.',
+	},
+];
+
+const faq = [
+	{
+		q: 'A Kafé Apps fica em Jaraguá do Sul?',
+		a: 'Sim. A Kafé Apps é uma software house com sede em Jaraguá do Sul, Santa Catarina, e atende empresas da cidade, do Vale do Itapocu e de todo o Brasil.',
+	},
+	{
+		q: 'As reuniões podem ser presenciais?',
+		a: 'Para empresas de Jaraguá do Sul e região, sim, principalmente no Discovery e na implantação, quando ver o processo no local faz diferença. No restante do projeto, o acompanhamento é em tempo real, com reuniões por vídeo e entregas a cada sprint.',
+	},
+	{
+		q: 'Que tipo de empresa vocês atendem na região?',
+		a: 'Indústrias, distribuidoras, comércios, empresas de serviços, clínicas, escolas e startups. Em uma cidade industrial, os projetos mais comuns ligam a fábrica ao escritório: apontamento de produção, qualidade, manutenção, força de vendas, integrações com o ERP e painéis de indicadores.',
+	},
+	{
+		q: 'Vocês integram com o ERP que a minha empresa já usa?',
+		a: 'Na maioria dos casos, sim, pelos meios que o ERP oferece, como APIs, arquivos ou um banco de dados intermediário. O ERP continua sendo o sistema central, e construímos o que falta em volta dele.',
+	},
+	{
+		q: 'Quanto custa desenvolver um sistema com uma software house de Jaraguá do Sul?',
+		a: 'O preço depende do escopo, e não da cidade: do número de telas e perfis, das integrações e das regras do negócio. O Discovery termina com escopo, prazo e investimento definidos. Para uma primeira estimativa, use o pré-orçamento com a Kafeína, a nossa assistente, aqui no site.',
+	},
+	{
+		q: 'Vocês atendem só Jaraguá do Sul?',
+		a: 'Não. A sede fica em Jaraguá do Sul, mas atendemos empresas de todo o Brasil, com a mesma Metodologia 4Ds. Para quem está longe, todo o projeto pode ser conduzido a distância.',
+	},
+];
+
+const sources = [
+	{
+		label: 'IBGE: Estimativas da População 2026',
+		href: 'https://ftp.ibge.gov.br/Estimativas_de_Populacao/Estimativas_2026/POP2026_20261029.xlsx',
+	},
+	{ label: 'IBGE: Cadastro Central de Empresas 2024 (tabela 9510)', href: 'https://sidra.ibge.gov.br/tabela/9510' },
+	{
+		label: 'FIESC: Região Norte de SC tem quatro polos industriais com inserção internacional',
+		href: 'https://fiesc.com.br/pt-br/imprensa/regiao-norte-de-sc-tem-quatro-polos-industriais-com-insercao-internacional',
+	},
+	{ label: 'MDIC: Comex Stat, exportações por município', href: 'https://comexstat.mdic.gov.br/pt/municipio' },
+	{ label: 'Governo de SC: Rede Catarinense de Centros de Inovação (Decreto 1.779/2022)', href: 'https://www.legisweb.com.br/legislacao/?id=428222' },
+];
+
+const pageUrl = new URL('/software-house-jaragua-do-sul', site.url).href;
+const schema = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		name: 'Desenvolvimento de software em Jaraguá do Sul',
+		serviceType: 'Desenvolvimento de software sob medida',
+		description,
+		url: pageUrl,
+		provider: { '@id': `${site.url}/#organizacao` },
+		areaServed: [
+			{ '@type': 'City', name: 'Jaraguá do Sul' },
+			...[...valleyCities, ...nearbyCities].map((name) => ({ '@type': 'City', name })),
+			{ '@type': 'Country', name: 'Brasil' },
+		],
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: faq.map((item) => ({
+			'@type': 'Question',
+			name: item.q,
+			acceptedAnswer: { '@type': 'Answer', text: item.a },
+		})),
+	},
+];
+---
+
+<Base title={title} description={description} schema={schema}>
+	<PageHero
+		eyebrow="Jaraguá do Sul, SC"
+		title="Software house <em>em Jaraguá do Sul.</em>"
+		lead="A Kafé Apps tem sede em Jaraguá do Sul e cria, desde 2021, aplicativos, plataformas, sistemas e soluções de IA sob medida para empresas da cidade, do Vale do Itapocu e de todo o Brasil."
+		breadcrumbs={[{ label: 'Software house em Jaraguá do Sul' }]}
+	>
+		<div class="btn-row" data-reveal style="--delay: 0.3s">
+			<a class="btn" href={whatsappLink('Olá! Sou de Jaraguá do Sul ou região e quero conversar sobre um projeto com a Kafé Apps.')} target="_blank" rel="noopener">
+				Conversar com a equipe <Icon name="arrow" class="arrow" />
+			</a>
+			<a class="btn btn-ghost" href={site.contact.briefUrl}>Fazer o pré-orçamento</a>
+		</div>
+	</PageHero>
+
+	<section class="section intro" data-liquid="rest" data-rail="A cidade">
+		<div class="container intro-grid">
+			<h2 class="h2" data-split>Uma cidade que <em>fabrica.</em></h2>
+			<div class="intro-body">
+				<p data-reveal>
+					Jaraguá do Sul é um dos principais polos industriais de Santa Catarina. Segundo o IBGE, a indústria de
+					transformação reunia 42% das pessoas ocupadas da cidade em 2024, com destaque para máquinas, aparelhos e
+					materiais elétricos, confecção, produtos têxteis, máquinas e equipamentos e alimentos.
+				</p>
+				<p data-reveal>
+					Isso molda o software que faz diferença por aqui: sistemas que ligam a fábrica ao escritório, aplicativos
+					para quem está na linha de produção e na rua, integrações com o ERP e painéis que mostram a operação em
+					tempo real. É exatamente o tipo de projeto em que a Kafé Apps trabalha.
+				</p>
+			</div>
+		</div>
+		<div class="container">
+			<dl class="stats">
+				{
+					stats.map((stat, index) => (
+						<div class="stat" data-reveal style={`--delay: ${index * 0.08}s`}>
+							<dt>{stat.label}</dt>
+							<dd>{stat.value}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest" data-rail="Soluções">
+		<div class="container">
+			<SectionHead
+				eyebrow="O que construímos"
+				title="Do chão de fábrica <em>ao balcão.</em>"
+				lead="Soluções sob medida para os setores que movem a economia da região, sempre integradas aos sistemas que a empresa já usa."
+			/>
+			<div class="sector-grid">
+				{
+					sectors.map((sector, index) => (
+						<a href={`/setores/${sector.slug}`} class="card sector-card" data-reveal style={`--delay: ${(index % 3) * 0.08}s`}>
+							<span class="sector-icon">
+								<Icon name={sector.icon} size={22} />
+							</span>
+							<h3 class="h3">{sector.title}</h3>
+							<p>{sector.short}</p>
+							<span class="sector-more">
+								Ver soluções <Icon name="arrow-up-right" size={16} />
+							</span>
+						</a>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest" data-rail="Por que local">
+		<div class="container">
+			<SectionHead eyebrow="Por que uma software house local" title="Perto da sua operação, <em>com repertório nacional.</em>" />
+			<div class="reasons">
+				{
+					reasons.map((item, index) => (
+						<article class="card reason" data-reveal style={`--delay: ${index * 0.08}s`}>
+							<h3 class="h3">{item.title}</h3>
+							<p>{item.description}</p>
+						</article>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest" data-rail="Onde atendemos">
+		<div class="container area-layout">
+			<SectionHead eyebrow="Onde atendemos" title="Jaraguá do Sul, <em>o Vale do Itapocu e o Brasil.</em>" />
+			<div class="area-body">
+				<p data-reveal>
+					Para empresas de Jaraguá do Sul e dos municípios do Vale do Itapocu, os encontros do projeto podem ser
+					presenciais. O mesmo vale para cidades vizinhas, como Joinville, Blumenau, Pomerode e São Bento do Sul. Para o
+					resto do Brasil, conduzimos o projeto a distância, com a mesma metodologia.
+				</p>
+				<ul role="list" class="cities" data-reveal>
+					<li class="tag">Jaraguá do Sul</li>
+					{valleyCities.map((city) => <li class="tag">{city}</li>)}
+					{nearbyCities.map((city) => <li class="tag">{city}</li>)}
+				</ul>
+				<p data-reveal>
+					A cidade também tem um ecossistema de inovação em crescimento, com um Centro de Inovação ligado à Rede
+					Catarinense de Centros de Inovação e, segundo o IBGE, 266 unidades locais de serviços de tecnologia da
+					informação em 2024.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" data-liquid="cycle-0" data-rail="Método">
+		<div class="container">
+			<SectionHead
+				eyebrow="Como trabalhamos"
+				title="Metodologia 4Ds: <em>previsível do início ao fim.</em>"
+				lead="Quatro etapas claras, entregas curtas e você acompanhando tudo em tempo real."
+			/>
+			<MethodSteps liquid />
+		</div>
+	</section>
+
+	<section class="section" data-liquid="rest" data-rail="Dúvidas">
+		<div class="container faq-layout">
+			<SectionHead eyebrow="Perguntas frequentes" title="Dúvidas sobre <em>a Kafé em Jaraguá.</em>" />
+			<Faq items={faq} />
+		</div>
+	</section>
+
+	<section class="section sources" data-liquid="rest">
+		<div class="container">
+			<p class="eyebrow" data-reveal>Fontes dos números (consultadas em dezembro de 2026)</p>
+			<ul role="list" class="sources-list">
+				{
+					sources.map((source) => (
+						<li>
+							<a href={source.href} target="_blank" rel="noopener">
+								{source.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</section>
+
+	<CtaSection
+		rail="Contato"
+		title="Vamos tomar um café <em>e falar do seu projeto?</em>"
+		lead="Conte como a sua empresa funciona hoje e receba uma proposta clara, dividida por sprints, sem compromisso."
+	/>
+</Base>
+
+<style>
+	.intro {
+		padding-top: clamp(40px, 5vw, 80px);
+	}
+
+	.intro-grid,
+	.area-layout,
+	.faq-layout {
+		display: grid;
+		gap: 40px;
+	}
+
+	.intro-body,
+	.area-body {
+		display: grid;
+		gap: 22px;
+		align-content: start;
+		color: var(--text-muted);
+		font-size: 1.1rem;
+	}
+
+	.stats {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		margin-top: clamp(40px, 5vw, 64px);
+		border-top: 1px solid var(--line);
+		border-left: 1px solid var(--line);
+	}
+
+	.stat {
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+		gap: 10px;
+		padding: clamp(20px, 3vw, 32px);
+		border-right: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+		background: rgb(var(--bg-rgb) / 0.35);
+	}
+
+	.stat dd {
+		font-family: var(--font-display);
+		font-size: clamp(1.8rem, 1.3rem + 2vw, 3.2rem);
+		font-weight: 700;
+		line-height: 1;
+		letter-spacing: -0.05em;
+	}
+
+	.stat dt {
+		font-size: var(--fs-small);
+		color: var(--text-muted);
+	}
+
+	.sector-grid,
+	.reasons {
+		display: grid;
+		gap: 16px;
+	}
+
+	.sector-card {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+		padding: clamp(24px, 3vw, 32px);
+	}
+
+	.sector-card:hover {
+		border-color: var(--line-strong);
+		transform: translateY(-4px);
+	}
+
+	.sector-icon {
+		display: grid;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		border-radius: var(--radius-sm);
+		background: radial-gradient(circle at 30% 20%, rgb(var(--fg-rgb) / 0.12), rgb(var(--fg-rgb) / 0.03));
+		border: 1px solid rgb(var(--fg-rgb) / 0.12);
+	}
+
+	.sector-card p,
+	.reason p {
+		color: var(--text-muted);
+		font-size: var(--fs-small);
+	}
+
+	.sector-more {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin-top: auto;
+		font-size: var(--fs-small);
+		font-weight: 500;
+	}
+
+	.reason {
+		display: grid;
+		gap: 14px;
+		align-content: start;
+		padding: clamp(26px, 3vw, 38px);
+	}
+
+	.cities {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.cities .tag {
+		color: var(--text);
+	}
+
+	.sources {
+		padding-top: 0;
+	}
+
+	.sources-list {
+		display: grid;
+		gap: 10px;
+		margin-top: 20px;
+		font-size: var(--fs-small);
+	}
+
+	.sources-list a {
+		color: var(--text-muted);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-color: var(--line);
+	}
+
+	.sources-list a:hover {
+		color: var(--text);
+		text-decoration-color: currentColor;
+	}
+
+	@media (min-width: 720px) {
+		.sector-grid,
+		.reasons {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (min-width: 960px) {
+		.intro-grid,
+		.area-layout,
+		.faq-layout {
+			grid-template-columns: 0.9fr 1.1fr;
+			gap: 64px;
+		}
+
+		.stats {
+			grid-template-columns: repeat(4, 1fr);
+		}
+
+		.sector-grid {
+			grid-template-columns: repeat(3, 1fr);
+		}
+
+		.reasons {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+</style>

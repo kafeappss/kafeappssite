@@ -10,6 +10,7 @@ export const GET: APIRoute = async () => {
 	);
 	const pages = [
 		`- [Sobre a Kafé Apps](${site.url}/sobre): equipe, atuação e informações institucionais.`,
+		`- [Software house em Jaraguá do Sul](${site.url}/software-house-jaragua-do-sul): atuação local em Jaraguá do Sul e no Vale do Itapocu (SC).`,
 		`- [Serviços](${site.url}/servicos): aplicativos, plataformas, sistemas, MVPs e soluções de IA.`,
 		`- [Metodologia 4Ds](${site.url}/metodo): Discovery, Design, Develop e Deploy.`,
 		`- [Contato](${site.url}/contato): canais para conversar com a equipe.`,
