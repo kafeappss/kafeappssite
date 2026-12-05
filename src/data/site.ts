@@ -16,7 +16,7 @@ export const site = {
 	 * Enquanto estiver vazio, não aparece no rodapé nem na política de privacidade.
 	 */
 	cnpj: '',
-	url: 'https://kafeapps.com.br',
+	url: 'https://www.kafeapps.com.br',
 	tagline: 'Mais negócio, menos software.',
 	description:
 		'Software house de Jaraguá do Sul (SC). Criamos aplicativos, plataformas, sistemas e soluções de IA sob medida, em código e com engenharia acelerada por IA, para startups e empresas que querem crescer.',
@@ -36,8 +36,8 @@ export const site = {
 		label: 'Jaraguá do Sul, SC · atendemos todo o Brasil',
 	},
 	contact: {
-		/** TODO: confirmar o e-mail comercial. */
-		email: 'contato@kafeapps.com.br',
+		/** E-mail comercial. */
+		email: 'comunicacao@kafeapps.com.br',
 		/**
 		 * TODO: número de WhatsApp só com dígitos, com DDI e DDD (ex.: 5547999999999).
 		 * Usado nos CTAs e links diretos de contato com o WhatsApp.

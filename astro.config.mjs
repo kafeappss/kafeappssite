@@ -43,7 +43,7 @@ const unlinkDrafts = () => ({
 });
 
 export default defineConfig({
-	site: 'https://kafeapps.com.br',
+	site: 'https://www.kafeapps.com.br',
 	trailingSlash: 'ignore',
 	prefetch: {
 		prefetchAll: true,

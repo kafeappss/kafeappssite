@@ -8,6 +8,7 @@
  * IA e repassa o contato ao CRM.
  */
 
+import { track } from '@vercel/analytics';
 import {
 	baseFeatures,
 	budgetSteps,
@@ -428,6 +429,7 @@ if (form) {
 		const minimum = new Promise((resolve) => window.setTimeout(resolve, 2300));
 		const [{ ai, delivered }] = await Promise.all([send(data), minimum]);
 		render(data, result, ai, delivered);
+		track('Pré-orçamento concluído', { projeto: data.projeto.id ?? '', escopo: data.escopo.id ?? '' });
 		thinking.hidden = true;
 		estimateEl.hidden = false;
 		estimateEl.focus({ preventScroll: true });
