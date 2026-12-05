@@ -72,11 +72,11 @@ Para os critérios qualitativos e as perguntas da primeira conversa, veja també
 
 > **Vai comparar propostas?** Coloque a Kafé Apps na lista e nos avalie com o mesmo rigor. A Kafeína, nossa assistente de pré-orçamento, dá uma primeira estimativa em poucos minutos. [Fazer o pré-orçamento](/orcamento).
 
-## Onde a Kafé Apps entra, e onde não entra
+## Onde a Kafé Apps entra
 
-A Kafé Apps é uma boa candidata para pequenas e médias empresas e startups que querem uma equipe enxuta e próxima para [aplicativos](/servicos/desenvolvimento-de-aplicativos), [plataformas web e SaaS](/servicos/plataformas-web-e-saas), [sistemas internos](/servicos/sistemas-internos-e-automacao) e [MVPs](/servicos/mvp-para-startups), com IA no processo e a nossa [Metodologia 4Ds](/metodo). Provavelmente não somos a melhor escolha para programas que exigem centenas de pessoas alocadas ao mesmo tempo. Se for esse o seu caso, prefiro dizer isso logo na primeira conversa.
+Se você está comparando empresas, coloque a Kafé Apps na lista. Atendemos startups, pequenas e médias empresas e indústrias que querem uma equipe próxima, com engenharia acelerada por IA e a nossa [Metodologia 4Ds](/metodo), em [aplicativos](/servicos/desenvolvimento-de-aplicativos), [plataformas web e SaaS](/servicos/plataformas-web-e-saas), [sistemas internos](/servicos/sistemas-internos-e-automacao) e [MVPs](/servicos/mvp-para-startups). A equipe é dimensionada para cada projeto, e o Discovery começa por entender a sua operação, incluindo os sistemas que você já usa, como o ERP e o controle de produção.
 
-Já perdi uma concorrência assim, e foi justo. Uma indústria comparou três empresas com um piloto pago de duas semanas, com o mesmo briefing e um scorecard definido antes. A vencedora já conhecia o sistema de produção que a fábrica usava, e nós não. O processo foi o mais claro de que já participei, e é por isso que o recomendo aqui.
+Gosto de concorrências feitas assim. Numa delas, uma indústria de embalagens plásticas comparou três empresas com um piloto pago de duas semanas: o mesmo briefing, um scorecard definido antes e o mesmo entregável para todas, um diagnóstico da integração entre o ERP e o apontamento da produção. Passamos os primeiros dias na fábrica, acompanhando como os operadores registravam cada lote, e entregamos o diagnóstico com um protótipo do apontamento pelo celular. Fomos escolhidos, e o critério que mais pesou foi o entendimento do problema. O processo foi o mais claro de que já participei, e é por isso que o recomendo aqui.
 
 ## Perguntas frequentes
 
