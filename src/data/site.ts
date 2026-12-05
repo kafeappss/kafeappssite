@@ -46,18 +46,22 @@ export const site = {
 		/** Ex.: "(47) 99999-9999". Exibido no rodapé e na página de contato. */
 		phoneDisplay: '+55 (47) 99619-6940',
 		/**
-		 * Endereço que recebe o formulário de contato e o cadastro dos materiais
-		 * (ex.: Formspree, Getform ou um endpoint próprio). Para o Web3Forms, basta
-		 * preencher formAccessKey abaixo. Sem nenhum dos dois, o formulário de
-		 * contato abre o WhatsApp ou o e-mail com a mensagem pronta e os materiais
-		 * são baixados sem cadastro.
+		 * Endereço que recebe o cadastro dos materiais (ex.: Formspree, Getform ou
+		 * um endpoint próprio). Para o Web3Forms, basta preencher formAccessKey
+		 * abaixo. Sem nenhum dos dois, os materiais são baixados sem cadastro.
 		 */
 		formEndpoint: '' as string,
 		/**
 		 * Chave de acesso do Web3Forms (web3forms.com). Ela é pública: foi feita
-		 * para ficar no código do site. Com ela, os contatos chegam por e-mail.
+		 * para ficar no código do site. Com ela, os contatos chegam no e-mail em
+		 * que a chave foi criada (gileade@kafeapps.com.br).
 		 */
 		formAccessKey: '' as string,
+		/**
+		 * true = o formulário de contato também envia para o destino acima.
+		 * false = ele abre o WhatsApp (ou o e-mail) com a mensagem pronta.
+		 */
+		contactFormByEmail: false as boolean,
 		/**
 		 * Pré-orçamento guiado pela Kafeína (página /orcamento do próprio site).
 		 * Os botões principais levam para cá.

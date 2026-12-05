@@ -6,22 +6,24 @@ import { services } from '../data/services';
 const projectTypes = [...services.map((service) => service.title), 'OnGoing™ (squad dedicado)', 'InfoScale™ (para infoprodutores)', 'Outro'];
 const stages = ['Só tenho a ideia', 'Já tenho protótipo', 'Produto já no ar'];
 const timings = ['O quanto antes', 'Nos próximos 30 dias', 'Em 2 ou 3 meses', 'Só estou pesquisando'];
+// Por padrão o contato abre o WhatsApp; site.contact.contactFormByEmail liga o envio por e-mail.
+const envio = site.contact.contactFormByEmail ? formulario : { endpoint: '', chave: '' };
 ---
 
 <form
 	class="card contact-form"
 	data-contact-form
-	data-endpoint={formulario.endpoint}
+	data-endpoint={envio.endpoint}
 	data-whatsapp={site.contact.whatsapp}
 	data-email={site.contact.email}
-	action={formulario.endpoint || undefined}
+	action={envio.endpoint || undefined}
 	method="post"
 	novalidate
 >
 	{
-		formulario.chave && (
+		envio.chave && (
 			<>
-				<input type="hidden" name="access_key" value={formulario.chave} />
+				<input type="hidden" name="access_key" value={envio.chave} />
 				<input type="hidden" name="subject" value="Novo contato pelo site" />
 				<input type="hidden" name="from_name" value="Site Kafé Apps" />
 			</>
