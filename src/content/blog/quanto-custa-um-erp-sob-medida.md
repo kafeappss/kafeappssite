@@ -1,7 +1,7 @@
 ---
 title: 'Quanto custa um ERP sob medida e o que pesa no preço'
 description: 'Não existe preço de tabela para um ERP sob medida. Veja o que pesa no orçamento, os custos depois da entrega e quando ele vale mais que um ERP pronto.'
-date: 2026-12-21
+date: 2026-12-20
 author: 'Gileade Bazilio'
 tags: ['erp', 'sistema de gestão', 'orçamento', 'software sob medida']
 draft: true

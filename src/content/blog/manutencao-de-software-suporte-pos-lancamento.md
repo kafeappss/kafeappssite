@@ -1,7 +1,7 @@
 ---
 title: 'Manutenção de software: o que o suporte precisa cobrir'
 description: 'O que a manutenção de software e o suporte pós-lançamento devem cobrir: tipos de manutenção, SLA, o que fica de fora, modelos de contrato e as regras das lojas.'
-date: 2026-12-31
+date: 2026-12-30
 author: 'Equipe Kafé Apps'
 tags: ['manutenção de software', 'suporte', 'aplicativos', 'software sob medida']
 draft: true

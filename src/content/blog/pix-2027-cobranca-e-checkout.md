@@ -1,7 +1,7 @@
 ---
 title: 'Pix em 2027: o que muda para quem tem cobrança ou checkout'
 description: 'O calendário do Pix para 2027 conferido nas normas do Banco Central: cobrança híbrida, crédito no Pix, Pix Automático e o que muda no seu sistema.'
-date: 2026-12-14
+date: 2026-12-13
 author: 'Equipe Kafé Apps'
 tags: ['pix', 'pagamentos', 'cobrança', 'e-commerce']
 draft: true

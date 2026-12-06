@@ -1,7 +1,7 @@
 ---
 title: 'Sistema de gestão para pequena empresa: o que é essencial'
 description: 'Os módulos que um sistema de gestão para pequena empresa precisa ter, o que pode esperar, como escolher com uma demonstração real e os erros da implantação.'
-date: 2026-12-27
+date: 2026-12-26
 author: 'Equipe Kafé Apps'
 tags: ['sistema de gestão', 'pequenas empresas', 'erp', 'transformação digital']
 draft: true
