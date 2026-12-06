@@ -1,7 +1,7 @@
 ---
 title: 'Sistema sob medida ou software pronto: quando vale cada um'
 description: 'Sistema sob medida ou software pronto (SaaS)? Veja quando cada um compensa, os custos escondidos dos dois lados, o risco de dependência e o caminho híbrido.'
-date: 2026-12-07
+date: 2026-12-22
 author: 'Equipe Kafé Apps'
 tags: ['software sob medida', 'saas', 'sistema de gestão', 'transformação digital']
 draft: true

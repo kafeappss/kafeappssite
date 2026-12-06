@@ -1,7 +1,7 @@
 ---
 title: 'Como aparecer nas respostas de IA do Google, sem mitos'
 description: 'O que o Google diz oficialmente sobre aparecer nos AI Overviews e no AI Mode, os mitos de GEO e AEO, como medir no Search Console e o caso do ChatGPT.'
-date: 2026-12-08
+date: 2026-12-09
 author: 'Equipe Kafé Apps'
 tags: ['seo', 'inteligência artificial', 'google', 'marketing digital']
 draft: true

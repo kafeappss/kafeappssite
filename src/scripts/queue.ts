@@ -6,8 +6,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { countPlaceholders } from './placeholders';
 
-/** Horários de publicação, em Brasília. */
-export const PUBLISH_TIMES = ['8h', '13h', '19h'];
+/** Horários de publicação, em Brasília (mesmo HORARIOS de scripts/publicar-proximo.mjs). */
+export const PUBLISH_TIMES = ['8h'];
 
 /** Mesma ordem do script: data de publicação e, no empate, o nome do arquivo. */
 export const publishQueue = (posts: CollectionEntry<'blog'>[]) =>

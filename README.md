@@ -146,13 +146,13 @@ A configuração do painel (campos, rótulos e dicas de cada campo) fica em `.pa
 
 **Autor.** O padrão é **Equipe Kafé Apps**. Nos artigos mais pessoais, escolha **Gileade Bazilio**: o nome aparece com o @ e o link do perfil, e o Google recebe a autoria como pessoa. Os autores (nome, @, link, cargo e bio) ficam em `src/data/authors.ts`; com a bio preenchida, o artigo ganha o quadro "Sobre o autor" no fim.
 
-**Publicação automática (fila).** Depois de revisar a prévia, marque **Aprovado para publicar** e salve. O artigo entra na fila e um robô do GitHub publica **um artigo por horário, às 8h, 13h e 19h** (horário de Brasília), sozinho, normalmente até uns 15 minutos depois do horário. Se o GitHub atrasar ou pular uma execução, o robô tenta de novo a cada 30 minutos, sem nunca adiantar o artigo seguinte. Ao publicar, ele desmarca Rascunho, troca a data de publicação para o dia, confere se o site continua compilando e salva. A Vercel coloca no ar em 1 ou 2 minutos.
+**Publicação automática (fila).** Depois de revisar a prévia, marque **Aprovado para publicar** e salve. O artigo entra na fila e um robô do GitHub publica **um artigo por dia, a partir das 8h** (horário de Brasília), sozinho. O GitHub costuma atrasar e às vezes pula as execuções agendadas, então o robô tenta a cada 30 minutos: o artigo do dia sai na primeira execução depois das 8h, que pode levar algumas horas, e nunca sai mais de um por dia. Ao publicar, ele desmarca Rascunho, troca a data de publicação para o dia, confere se o site continua compilando e salva. A Vercel coloca no ar em 1 ou 2 minutos.
 
 - A ordem da fila é a **Data de publicação** (a mais antiga sai primeiro). Ela vale como "não antes de": um artigo aprovado com data futura espera até esse dia.
 - Artigo com marcação `[PREENCHER]` não entra na fila, mesmo aprovado.
 - A fila e a posição de cada artigo aparecem em `/blog/previa` e na faixa da prévia.
 - Para publicar o próximo da fila na hora: no GitHub, aba **Actions** > **Publicar artigo da fila** > **Run workflow**.
-- O GitHub pode atrasar os horários agendados em alguns minutos, e desliga as tarefas agendadas de repositórios sem nenhuma atividade por 60 dias. Se isso acontecer, aparece um aviso na aba **Actions** com o botão para religar.
+- O GitHub pode atrasar bastante os horários agendados, e desliga as tarefas agendadas de repositórios sem nenhuma atividade por 60 dias. Se isso acontecer, aparece um aviso na aba **Actions** com o botão para religar.
 - O robô fica em `.github/workflows/publicar-blog.yml` e `scripts/publicar-proximo.mjs` (teste local sem alterar nada: `node scripts/publicar-proximo.mjs --dry-run`).
 
 **Publicar na hora.** Desmarque **Rascunho**, troque a **Data de publicação** para o dia e salve. O artigo sai da prévia e passa a morar em `/blog/nome-do-arquivo`.

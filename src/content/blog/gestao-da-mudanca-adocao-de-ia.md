@@ -1,7 +1,7 @@
 ---
 title: 'Como adotar IA na empresa sem caos: gestão da mudança'
 description: 'Um roteiro para adotar IA na empresa sem caos: comece por um processo, meça antes, teste com poucos, treine no trabalho real e tenha uma política de uso.'
-date: 2026-12-15
+date: 2026-12-19
 author: 'Equipe Kafé Apps'
 tags: ['inteligência artificial', 'gestão da mudança', 'transformação digital', 'gestão']
 draft: true

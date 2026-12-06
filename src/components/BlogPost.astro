@@ -51,7 +51,7 @@ const queueCheck = !post.data.approved
 		: {
 				value: `${queuePosition}º da fila`,
 				ok: true,
-				hint: `publica um por horário: ${PUBLISH_TIMES.join(', ')}; não antes de ${formatDate(post.data.date)}`,
+				hint: `publica um por dia, às ${PUBLISH_TIMES.join(', ')}; não antes de ${formatDate(post.data.date)}`,
 			};
 
 // Na prévia, números que ajudam a revisar o SEO antes de publicar.

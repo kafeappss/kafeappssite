@@ -1,10 +1,10 @@
 /**
- * Fila de publicação do blog. Publica UM artigo por vez (o primeiro da fila)
- * em cada horário: 8h, 13h e 19h (Brasília).
+ * Fila de publicação do blog. Publica UM artigo por dia (o primeiro da fila),
+ * a partir das 8h (Brasília).
  *
  * O GitHub Actions (ver .github/workflows/publicar-blog.yml) roda o script a
- * cada 30 minutos com --se-devido: ele só publica quando um horário já passou
- * e o artigo daquele horário ainda não saiu. Assim, se o GitHub atrasar ou
+ * cada 30 minutos com --se-devido: ele só publica quando o horário do dia já
+ * passou e o artigo do dia ainda não saiu. Assim, se o GitHub atrasar ou
  * pular uma execução, a seguinte compensa, e nada sai antes da hora.
  * Rodado à mão (sem --se-devido), publica o próximo da fila na hora.
  *
@@ -25,8 +25,9 @@ import { join } from 'node:path';
 const DIR = 'src/content/blog';
 // Mesma lista de src/scripts/placeholders.ts; mesma ordem de src/scripts/queue.ts.
 const MARKERS = ['[PREENCHER'];
-// Horários de publicação em Brasília (um artigo em cada).
-const HORARIOS = [8, 13, 19];
+// Horários de publicação em Brasília (um artigo em cada). Hoje: um por dia, às 8h.
+// Mantenha igual a PUBLISH_TIMES em src/scripts/queue.ts.
+const HORARIOS = [8];
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');

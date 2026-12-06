@@ -1,7 +1,7 @@
 ---
 title: 'Como contratar uma software house: contrato, NDA e código'
 description: 'Antes de assinar com uma software house, confira escopo, aceite, propriedade do código, NDA, LGPD e saída. O checklist do contrato para não se queimar.'
-date: 2026-12-07
+date: 2026-12-20
 author: 'Gileade Bazilio'
 tags: ['software house', 'contratos', 'propriedade intelectual', 'desenvolvimento de software']
 draft: true

@@ -1,7 +1,7 @@
 ---
 title: 'Marco legal da IA (PL 2338): como a sua empresa se prepara'
 description: 'O PL 2338 ainda não é lei. Onde ele está em dezembro de 2026, o que o texto propõe, o que já vale pela LGPD e pelo CDC e como a empresa se prepara.'
-date: 2026-12-09
+date: 2026-12-12
 author: 'Equipe Kafé Apps'
 tags: ['inteligência artificial', 'regulação', 'lgpd', 'governança']
 draft: true

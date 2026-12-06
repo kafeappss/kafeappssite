@@ -1,14 +1,14 @@
 name: Publicar artigo da fila
 
-# Publica um artigo aprovado por horário: 8h, 13h e 19h em Brasília (UTC-3).
-# O GitHub atrasa e às vezes pula execuções agendadas. Por isso o robô roda a
-# cada 30 minutos, das 8h às 20h de Brasília, e o script só publica quando um
-# horário já passou e o artigo dele ainda não saiu (--se-devido): uma execução
-# perdida é compensada na seguinte e nada sai antes da hora.
+# Publica um artigo aprovado por dia, a partir das 8h de Brasília (UTC-3).
+# O GitHub atrasa e muitas vezes pula execuções agendadas. Por isso o robô roda
+# a cada 30 minutos, o dia todo, e o script só publica quando já passou das 8h
+# e o artigo do dia ainda não saiu (--se-devido): uma execução perdida é
+# compensada na seguinte e nada sai antes da hora.
 # Para publicar o próximo da fila agora: aba Actions > "Publicar artigo da fila" > Run workflow.
 on:
   schedule:
-    - cron: '12,42 11-23 * * *'
+    - cron: '12,42 * * * *'
   workflow_dispatch:
 
 permissions:

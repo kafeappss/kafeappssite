@@ -1,7 +1,7 @@
 ---
 title: 'Sistema web ou aplicativo: qual a sua empresa precisa?'
 description: 'Sistema web ou aplicativo? Decida por quem usa, onde usa e como o dinheiro entra. Dados do Brasil, regras das lojas, custos de manter e o caminho web primeiro.'
-date: 2026-12-11
+date: 2026-12-28
 author: 'Equipe Kafé Apps'
 tags: ['aplicativos', 'sistema web', 'desenvolvimento', 'transformação digital']
 draft: true

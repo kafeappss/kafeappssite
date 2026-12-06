@@ -3,7 +3,7 @@
 # site. Cada "Save" vira um commit e a Vercel publica sozinha em 1 ou 2 minutos.
 # Rascunhos (draft marcado) não aparecem no site: só na prévia, em /blog/previa.
 # Rascunho com "Aprovado para publicar" marcado entra na fila e é publicado
-# sozinho às 8h, 13h ou 19h (ver .github/workflows/publicar-blog.yml).
+# sozinho, um por dia, às 8h (ver .github/workflows/publicar-blog.yml).
 
 media:
   input: public/uploads
@@ -73,7 +73,7 @@ content:
         label: Aprovado para publicar
         type: boolean
         default: false
-        description: 'Marque depois de revisar: o artigo entra na fila e é publicado sozinho no próximo horário (8h, 13h ou 19h), um por horário. Só entra sem marcações [PREENCHER], e a data de publicação vale como "não antes de".'
+        description: 'Marque depois de revisar: o artigo entra na fila e é publicado sozinho, um por dia, às 8h. Só entra sem marcações [PREENCHER], e a data de publicação vale como "não antes de".'
       - name: body
         label: Texto
         type: rich-text
