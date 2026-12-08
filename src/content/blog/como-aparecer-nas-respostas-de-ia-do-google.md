@@ -4,8 +4,7 @@ description: 'O que o Google diz oficialmente sobre aparecer nos AI Overviews e 
 date: 2026-12-08
 author: 'Equipe Kafé Apps'
 tags: ['seo', 'inteligência artificial', 'google', 'marketing digital']
-draft: true
-approved: true
+draft: false
 ---
 
 Com as respostas de IA ocupando o topo da busca, surgiu um mercado de siglas: GEO, AEO, LLMO. E, com ele, promessas de arquivos especiais, marcações secretas e textos "otimizados para IA". Em dezembro de 2026, o Google consolidou a sua orientação oficial sobre o assunto, e a mensagem é menos mágica do que muita agência gostaria: o que funciona é o bom e velho SEO, com conteúdo que ninguém mais tem.
