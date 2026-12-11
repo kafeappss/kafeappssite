@@ -4,8 +4,7 @@ description: 'O PL 2338 ainda não é lei. Onde ele está em dezembro de 2026, o
 date: 2026-12-11
 author: 'Equipe Kafé Apps'
 tags: ['inteligência artificial', 'regulação', 'lgpd', 'governança']
-draft: true
-approved: true
+draft: false
 ---
 
 Basta pesquisar "marco legal da IA" para encontrar textos dizendo que a lei foi aprovada, que as multas já valem ou que tudo começa em 2027. Não é bem assim. O Projeto de Lei 2338/2023 foi aprovado no Senado e está parado na Câmara, aguardando o parecer do relator. Mesmo assim, faz sentido se preparar, porque parte do que ele propõe já é exigida por leis que estão em vigor.
