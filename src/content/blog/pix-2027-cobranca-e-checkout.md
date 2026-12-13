@@ -4,8 +4,7 @@ description: 'O calendário do Pix para 2027 conferido nas normas do Banco Centr
 date: 2026-12-13
 author: 'Equipe Kafé Apps'
 tags: ['pix', 'pagamentos', 'cobrança', 'e-commerce']
-draft: true
-approved: true
+draft: false
 ---
 
 Em 26 de novembro de 2026, o Banco Central reuniu o Fórum Pix e apresentou a agenda do ano seguinte. Na [notícia oficial](https://www.bcb.gov.br/detalhenoticia/21337/noticia), o resumo é direto: "A agenda do Pix para o ano que vem é focada no aprimoramento do Pix Automático e na agenda de segurança". Mas, para quem tem cobrança ou checkout, o que importa são as datas que já estão em norma, e há várias em 2027. Também circulam muitas datas e nomes que não estão em norma nenhuma.
