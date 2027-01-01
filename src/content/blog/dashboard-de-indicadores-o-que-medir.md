@@ -1,11 +1,10 @@
 ---
 title: 'Dashboard de indicadores: o que medir e como construir'
 description: 'Como montar um dashboard de indicadores útil: comece pelas reuniões, escolha poucos KPIs por área, dê uma ficha a cada um e use dados que nascem no sistema.'
-date: 2026-12-31
+date: 2027-01-01
 author: 'Equipe Kafé Apps'
 tags: ['dashboard', 'indicadores', 'gestão', 'sistemas internos']
-draft: true
-approved: true
+draft: false
 ---
 
 Quase toda empresa já teve um dashboard bonito que ninguém abria. Muitos gráficos coloridos, números que não batiam com o financeiro e uma pergunta sem resposta na reunião: "e o que a gente faz com isso?". O problema raramente é a ferramenta. É começar pelo gráfico, e não pela decisão.
